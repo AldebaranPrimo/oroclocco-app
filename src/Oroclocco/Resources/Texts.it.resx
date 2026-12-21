@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Testi condivisi del servizio in italiano, traduzione di Texts.resx (inglese): stesse chiavi e stessi segnaposto {0}, {1}.
+  Una prova automatica confronta le due liste e fallisce se una chiave o un segnaposto manca.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Settings_UnknownLanguage" xml:space="preserve">
+    <value>Lingua sconosciuta: «{0}». Disponibili: {1}.</value>
+  </data>
+  <data name="Settings_UnknownCountry" xml:space="preserve">
+    <value>Paese sconosciuto: «{0}». Disponibili: {1}, oppure «none» per nessuna festività.</value>
+  </data>
+  <data name="Holidays_EndBeforeStart" xml:space="preserve">
+    <value>La data finale non può precedere quella iniziale.</value>
+  </data>
+  <data name="HolidayFile_Invalid" xml:space="preserve">
+    <value>File delle festività «{0}» non valido: {1}</value>
+  </data>
+  <data name="HolidayFile_NotJson" xml:space="preserve">
+    <value>non è un JSON valido ({0}).</value>
+  </data>
+  <data name="HolidayFile_Country" xml:space="preserve">
+    <value>«country» deve essere uguale al nome del file, due lettere maiuscole: «{0}».</value>
+  </data>
+  <data name="HolidayFile_Language" xml:space="preserve">
+    <value>«language» deve essere il codice della lingua del Paese, per esempio «it».</value>
+  </data>
+  <data name="HolidayFile_CountryName" xml:space="preserve">
+    <value>«name» deve contenere il nome del Paese nella sua lingua, «{0}».</value>
+  </data>
+  <data name="HolidayFile_NoHolidays" xml:space="preserve">
+    <value>«holidays» deve elencare almeno una festività.</value>
+  </data>
+  <data name="HolidayFile_Rule" xml:space="preserve">
+    <value>festività n. {0}: {1}</value>
+  </data>
+  <data name="HolidayRule_Type" xml:space="preserve">
+    <value>«type» deve essere «fixed», «easter» o «weekday».</value>
+  </data>
+  <data name="HolidayRule_Name" xml:space="preserve">
+    <value>«name» deve contenere il nome nella lingua del Paese, «{0}».</value>
+  </data>
+  <data name="HolidayRule_Month" xml:space="preserve">
+    <value>«month» deve essere fra 1 e 12.</value>
+  </data>
+  <data name="HolidayRule_Day" xml:space="preserve">
+    <value>«day» deve essere un giorno che esiste nel mese {0}.</value>
+  </data>
+  <data name="HolidayRule_Offset" xml:space="preserve">
+    <value>«offset» è obbligatorio: i giorni dalla domenica di Pasqua, negativi se prima.</value>
+  </data>
+  <data name="HolidayRule_Weekday" xml:space="preserve">
+    <value>«weekday» deve essere fra 1 (lunedì) e 7 (domenica).</value>
+  </data>
+  <data name="HolidayRule_Nth" xml:space="preserve">
+    <value>«n» deve essere da 1 a 5, oppure -1 per l'ultimo del mese.</value>
+  </data>
+  <data name="HolidayRule_Years" xml:space="preserve">
+    <value>«years» deve elencare almeno un anno e non si combina con «fromYear» o «untilYear».</value>
+  </data>
+  <data name="HolidayRule_YearRange" xml:space="preserve">
+    <value>«fromYear» non può venire dopo «untilYear».</value>
+  </data>
+  <data name="HolidayRule_Field" xml:space="preserve">
+    <value>«{0}» non si usa con il tipo «{1}».</value>
+  </data>
+  <data name="Schedule_Start" xml:space="preserve">
+    <value>L'inizio deve essere un orario HH:MM a quarti d'ora (:00, :15, :30, :45): «{0}».</value>
+  </data>
+  <data name="Schedule_End" xml:space="preserve">
+    <value>La fine deve essere un orario HH:MM a quarti d'ora (:00, :15, :30, :45): «{0}».</value>
+  </data>
+  <data name="Schedule_BreakStart" xml:space="preserve">
+    <value>L'inizio della pausa deve essere un orario HH:MM a quarti d'ora (:00, :15, :30, :45): «{0}».</value>
+  </data>
+  <data name="Schedule_BreakEnd" xml:space="preserve">
+    <value>La fine della pausa deve essere un orario HH:MM a quarti d'ora (:00, :15, :30, :45): «{0}».</value>
+  </data>
+  <data name="Schedule_StartBeforeEnd" xml:space="preserve">
+    <value>L'inizio della giornata deve precedere la fine.</value>
+  </data>
+  <data name="Schedule_BreakIncomplete" xml:space="preserve">
+    <value>La pausa richiede inizio e fine insieme.</value>
+  </data>
+  <data name="Schedule_BreakOutside" xml:space="preserve">
+    <value>La pausa deve stare dentro la giornata di lavoro, con l'inizio prima della fine.</value>
+  </data>
+  <data name="Schedule_Days" xml:space="preserve">
+    <value>I giorni lavorativi sono almeno uno, numerati da 1 (lunedì) a 7 (domenica).</value>
+  </data>
+  <data name="Manifest_Description" xml:space="preserve">
+    <value>Registro delle ore</value>
+  </data>
+  <data name="Cli_MissingClockifyKey" xml:space="preserve">
+    <value>Manca OROCLOCCO_CLOCKIFY_KEY, la chiave API di Clockify che serve per l'importazione.</value>
+  </data>
+  <data name="Database_NetworkPath" xml:space="preserve">
+    <value>Il file dati non può stare su una cartella di rete: {0}</value>
+  </data>
+</root>

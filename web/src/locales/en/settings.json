@@ -1,0 +1,20 @@
+{
+  "title": "Settings",
+  "languageTitle": "Language and country",
+  "languageHint": "The language applies to the pages, the service messages, the MCP and the files for the client; the country sets the holidays shown in the calendar.",
+  "language": "Language",
+  "country": "Country for holidays",
+  "noCountry": "None (no holidays)",
+  "languageSaved": "Setting saved",
+  "scheduleTitle": "Working hours",
+  "scheduleHint": "The calendar darkens the hours outside working time, the break and the non-working days; the “Working hours only” view shows this range.",
+  "start": "Start",
+  "end": "End",
+  "break": "Break",
+  "breakFrom": "From",
+  "breakTo": "To",
+  "workingDays": "Working days",
+  "unsaved": "Unsaved changes",
+  "scheduleSaved": "Working hours saved",
+  "scheduleSavedDetail": "The calendar already uses them."
+}

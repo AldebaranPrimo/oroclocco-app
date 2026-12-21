@@ -1,0 +1,25 @@
+{
+  "label": "Menu",
+  "version": "Versione {version}",
+  "versionDevelopment": "Versione sviluppo",
+  "pagesGroup": "Pagine",
+  "pages": {
+    "calendar": "Calendario",
+    "overview": "Progetti",
+    "diary": "Diario",
+    "export": "Esportazione",
+    "invoices": "Ore fatturate",
+    "machine": "Ore macchina",
+    "folders": "Cartelle di lavoro",
+    "projects": "Anagrafica progetti",
+    "clients": "Clienti",
+    "settings": "Impostazioni"
+  },
+  "alertsGroup": "Avvisi",
+  "showAlerts": "Mostra gli avvisi",
+  "alertsNeedHttps": "Avvisi: servono l'indirizzo https",
+  "alertsOnTitle": "Avvisi attivi su questo dispositivo",
+  "alertsOnDetail": "Timer acceso da più di {hours} ore; nei giorni lavorativi, dalle {time}, nessuna voce registrata oggi. Al più un avviso per caso.",
+  "alertsDeniedTitle": "Il browser non permette gli avvisi",
+  "alertsDeniedDetail": "Si riattivano dalle impostazioni del sito, con il lucchetto accanto all'indirizzo."
+}

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Testi di esportazione, fatturazione e rapporti in italiano, traduzione di ExportTexts.resx (inglese): stesse chiavi e
+  stessi segnaposto {0}, {1}. Una prova automatica confronta le due liste e fallisce se una chiave o un segnaposto manca.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Sheet_Name" xml:space="preserve">
+    <value>Riepilogo ore</value>
+  </data>
+  <data name="Header_Project" xml:space="preserve">
+    <value>Progetto</value>
+  </data>
+  <data name="Header_Date" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Header_Description" xml:space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="Header_Tags" xml:space="preserve">
+    <value>Etichette</value>
+  </data>
+  <data name="Header_ContactPerson" xml:space="preserve">
+    <value>Persona di riferimento</value>
+  </data>
+  <data name="Header_Duration" xml:space="preserve">
+    <value>Ore</value>
+  </data>
+  <data name="Header_Hours" xml:space="preserve">
+    <value>Ore (decimale)</value>
+  </data>
+  <data name="Header_Amount" xml:space="preserve">
+    <value>Importo (€)</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Totale ({0} - {1})</value>
+  </data>
+  <data name="Format_Date" xml:space="preserve">
+    <value>dd/MM/yyyy</value>
+  </data>
+  <data name="Format_ExcelDate" xml:space="preserve">
+    <value>dd/mm/yyyy</value>
+  </data>
+  <data name="NoProject" xml:space="preserve">
+    <value>Senza progetto</value>
+  </data>
+  <data name="FileName_Invoice" xml:space="preserve">
+    <value>fattura</value>
+  </data>
+  <data name="FileName_Hours" xml:space="preserve">
+    <value>ore</value>
+  </data>
+  <data name="FileName_Projects" xml:space="preserve">
+    <value>progetti</value>
+  </data>
+  <data name="FileName_All" xml:space="preserve">
+    <value>tutti</value>
+  </data>
+  <data name="FileName_Project" xml:space="preserve">
+    <value>progetto</value>
+  </data>
+  <data name="FixedFee_WithQuantity" xml:space="preserve">
+    <value>forfait: {0} {1}, {2}</value>
+  </data>
+  <data name="FixedFee_AmountOnly" xml:space="preserve">
+    <value>forfait: {0}</value>
+  </data>
+  <data name="FixedFee_Money" xml:space="preserve">
+    <value>{0} €</value>
+  </data>
+  <data name="FixedFee_Day" xml:space="preserve">
+    <value>giornata</value>
+  </data>
+  <data name="FixedFee_Days" xml:space="preserve">
+    <value>giornate</value>
+  </data>
+  <data name="FixedFee_Hour" xml:space="preserve">
+    <value>ora</value>
+  </data>
+  <data name="FixedFee_Hours" xml:space="preserve">
+    <value>ore</value>
+  </data>
+  <data name="Warning_MissingFullName" xml:space="preserve">
+    <value>Progetti senza denominazione completa (nel file resta la sigla): {0}.</value>
+  </data>
+  <data name="Warning_MissingContactPerson" xml:space="preserve">
+    <value>Progetti senza persona di riferimento: {0}.</value>
+  </data>
+  <data name="Warning_MissingRate" xml:space="preserve">
+    <value>Progetti con ore fatturabili ma senza tariffa (importo a zero): {0}.</value>
+  </data>
+  <data name="Warning_EntriesWithoutProject" xml:space="preserve">
+    <value>Alcune voci non hanno progetto.</value>
+  </data>
+  <data name="Error_ReferenceRequired" xml:space="preserve">
+    <value>Il riferimento della fattura è obbligatorio.</value>
+  </data>
+  <data name="Error_NoEntries" xml:space="preserve">
+    <value>Indica almeno una voce.</value>
+  </data>
+  <data name="Error_InvalidBillableFilter" xml:space="preserve">
+    <value>Filtro fatturabile non valido: «{0}». Valori ammessi: {1}.</value>
+  </data>
+  <data name="Error_InvalidInvoicedFilter" xml:space="preserve">
+    <value>Filtro sullo stato di fatturazione non valido: «{0}». Valori ammessi: {1}.</value>
+  </data>
+  <data name="Error_EndBeforeStart" xml:space="preserve">
+    <value>La data finale non può precedere quella iniziale.</value>
+  </data>
+  <data name="Error_InvoiceSearchNeedsInvoiced" xml:space="preserve">
+    <value>Data e riferimento della fattura si cercano solo fra le voci fatturate: indica {0} oppure {1}.</value>
+  </data>
+  <data name="Error_InvoiceNeedsScope" xml:space="preserve">
+    <value>Un'esportazione per fattura deve indicare un cliente o un progetto.</value>
+  </data>
+  <data name="Error_InvoiceWithInvoiced" xml:space="preserve">
+    <value>Un'esportazione per fattura non può comprendere voci già fatturate.</value>
+  </data>
+  <data name="Error_UnknownProject" xml:space="preserve">
+    <value>Progetto {0} inesistente.</value>
+  </data>
+  <data name="Error_InvalidGrouping" xml:space="preserve">
+    <value>Raggruppamento non valido: «{0}». Valori ammessi: {1}.</value>
+  </data>
+  <data name="Report_NoGroup" xml:space="preserve">
+    <value>(nessuno)</value>
+  </data>
+</root>

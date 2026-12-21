@@ -1,0 +1,41 @@
+{
+  "offline": "Collegamento con il server interrotto: i dati mostrati potrebbero non essere aggiornati. Riprovo da solo.",
+  "reload": "Ricarica",
+  "outdated": "Sul server c'è la versione {server}, questa pagina è la {page}.",
+  "failure": "Operazione non riuscita",
+  "invalidNumber": "Numero non valido o ambiguo: scrivi per esempio 1250,50 oppure 1.250,50.",
+  "noClient": "Senza cliente",
+  "money": "{amount} €",
+  "ratePerHour": "{amount} €/h",
+  "exportFileName": "esportazione.xlsx",
+  "close": "Chiudi",
+  "cancel": "Annulla",
+  "save": "Salva",
+  "period": {
+    "range": "{from} – {to}",
+    "from": "dal {from}",
+    "to": "fino al {to}",
+    "all": "tutte le date"
+  },
+  "fixed": {
+    "plain": "forfait",
+    "quantity": "forfait: {quantity} {unit}",
+    "amountSuffix": " · {amount}",
+    "day": "giornata",
+    "days": "giornate",
+    "hour": "ora",
+    "hours": "ore"
+  },
+  "openvue": {
+    "emptyFilterMessage": "Nessun risultato",
+    "emptyMessage": "Nessuna scelta disponibile",
+    "emptySearchMessage": "Nessun risultato",
+    "emptySelectionMessage": "Nessuna voce scelta",
+    "searchMessage": "{0} risultati disponibili",
+    "selectionMessage": "{0} voci scelte",
+    "close": "Chiudi la finestra",
+    "selectAll": "Tutte le voci scelte",
+    "unselectAll": "Nessuna voce scelta",
+    "listLabel": "Elenco delle scelte"
+  }
+}

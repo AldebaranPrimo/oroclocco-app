@@ -1,0 +1,41 @@
+{
+  "offline": "Connection to the server lost: the data shown may be out of date. Retrying automatically.",
+  "reload": "Reload",
+  "outdated": "The server runs version {server}, this page is version {page}.",
+  "failure": "Operation failed",
+  "invalidNumber": "Invalid or ambiguous number: write for example 1250.50 or 1,250.50.",
+  "noClient": "No client",
+  "money": "€{amount}",
+  "ratePerHour": "€{amount}/h",
+  "exportFileName": "export.xlsx",
+  "close": "Close",
+  "cancel": "Cancel",
+  "save": "Save",
+  "period": {
+    "range": "{from} – {to}",
+    "from": "from {from}",
+    "to": "until {to}",
+    "all": "all dates"
+  },
+  "fixed": {
+    "plain": "fixed price",
+    "quantity": "fixed price: {quantity} {unit}",
+    "amountSuffix": " · {amount}",
+    "day": "day",
+    "days": "days",
+    "hour": "hour",
+    "hours": "hours"
+  },
+  "openvue": {
+    "emptyFilterMessage": "No results found",
+    "emptyMessage": "No available options",
+    "emptySearchMessage": "No results found",
+    "emptySelectionMessage": "No selected item",
+    "searchMessage": "{0} results are available",
+    "selectionMessage": "{0} items selected",
+    "close": "Close dialog",
+    "selectAll": "All items selected",
+    "unselectAll": "All items unselected",
+    "listLabel": "Option list"
+  }
+}

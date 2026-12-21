@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="oroclocco">
+  <!-- Icona dell'app Oroclocco: la O con le gambe su un quadrato oro che arriva ai bordi. Ha un fondo proprio e colori
+       fissi, così si legge su qualsiasi sfondo; cerchio grande e gambe corte per reggere a 16 pixel. Da qui
+       web/scripts/genera-icone-app.mjs ricava le PNG e favicon.ico: cambiato il disegno, va rilanciato. -->
+  <rect id="fondo" width="512" height="512" rx="116" fill="#e8ab25"/>
+  <g id="disegno" fill="none" stroke="#2a1b0a" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="256" cy="218" r="162" fill="#fff4d6" stroke-width="48"/>
+    <path d="M256 218 V118 M256 218 L334 260" stroke-width="42"/>
+    <path d="M176 376 L144 452 H92 M336 376 L368 452 H420" stroke-width="46"/>
+  </g>
+</svg>

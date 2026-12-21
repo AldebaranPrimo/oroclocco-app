@@ -1,0 +1,91 @@
+{
+  "title": "Export",
+  "filters": "Filters",
+  "period": "Period",
+  "periods": {
+    "thisMonth": "This month",
+    "lastMonth": "Last month",
+    "lastQuarter": "Last quarter",
+    "thisYear": "This year",
+    "all": "All",
+    "custom": "From… to…"
+  },
+  "fromDay": "From",
+  "toDay": "To",
+  "client": "Client",
+  "allClients": "All clients",
+  "projects": "Projects",
+  "selectedProjects": "{0} projects",
+  "allProjects": "All ({count})",
+  "hours": "Hours",
+  "billable": {
+    "billable": "Billable",
+    "non_billable": "Non-billable",
+    "all": "All"
+  },
+  "status": "Status",
+  "invoiced": {
+    "uninvoiced": "To invoice",
+    "invoiced": "Invoiced",
+    "all": "All"
+  },
+  "tags": "Tags",
+  "selectedTags": "{0} tags",
+  "allTags": "All",
+  "text": "Text in the description",
+  "search": "Search…",
+  "file": "File",
+  "tagsInFile": "Tags in the file",
+  "view": "View",
+  "viewTable": "Table",
+  "viewChart": "Chart",
+  "columns": {
+    "date": "Date",
+    "project": "Project and descriptions",
+    "contact": "Contact person",
+    "entries": "Entries",
+    "hours": "Hours",
+    "rate": "Rate",
+    "amount": "Amount"
+  },
+  "include": "Include {name}",
+  "descriptionsOf": "Descriptions of {name}",
+  "excluded": "(excluded)",
+  "missingFullName": "full name missing",
+  "missingRate": "rate missing",
+  "addContact": "Set the contact person of {name}",
+  "toIndicate": "to be set",
+  "rateInherited": "(client)",
+  "openEntry": "Open the entry",
+  "noDescription": "No description",
+  "empty": "No entries match these filters.",
+  "selectedTotal": "Selected {hours} Amount {amount}",
+  "datesInFile": "Dates in the file",
+  "copySummary": "Copy summary",
+  "downloadExcel": "Download Excel",
+  "exportForInvoice": "Export for invoice…",
+  "fixedNote": "Fixed prices are shown for information and are left out of the totals.",
+  "summary": {
+    "period": "Hours: {range}",
+    "project": "- {project}: {hours} hours{value}",
+    "total": "Total: {hours} hours{amount}",
+    "totalFixedExcluded": "Total: {hours} hours{amount} (fixed prices excluded)"
+  },
+  "summaryCopied": "Summary copied",
+  "summaryCopiedDetail": "Paste it into an email or a message.",
+  "invoiceDone": "Export for invoice completed",
+  "invoiceDoneDetail": "The entries are marked as invoiced: you will now find them under “Invoiced hours”.",
+  "invoiceDialog": {
+    "header": "Export for invoice",
+    "selected": "Selected {hours} hours, amount {amount}.",
+    "date": "Invoice date",
+    "reference": "Invoice reference (optional, can be added later)",
+    "warning": "The entries in the file will be marked as invoiced and locked: they cannot be changed or deleted until the invoicing is cancelled.",
+    "confirm": "Export and mark"
+  },
+  "missing": {
+    "fullName": "Full name",
+    "contactPerson": "Contact person",
+    "header": "{field} — {project}"
+  }
+}

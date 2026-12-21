@@ -1,0 +1,972 @@
+/* Aspetto del calendario: fondo blu notte come il logo per fondi scuri, oro per ciò che riguarda il tempo e la fatturazione. */
+:root {
+  color-scheme: dark;
+  --night: #1e2430;
+  --night-deep: #161a24;
+  --line: #343c4f;
+  --text: #ece9df;
+  --muted: #98a1b5;
+  --gold: #e8ab25;
+  --cream: #fff4d6;
+  /* Festività nazionali, nel calendario e nel grafico dell'esportazione: il rosso dei calendari di carta. */
+  --holiday: #f07a68;
+  --holiday-tint: #f07a681f;
+
+  --fc-classic-background: var(--night);
+  --fc-classic-foreground: var(--text);
+  --fc-classic-faint-foreground: var(--muted);
+  --fc-classic-muted-foreground: var(--muted);
+  --fc-classic-border: var(--line);
+  --fc-classic-faint: #ffffff08;
+  --fc-classic-muted: #ffffff12;
+  --fc-classic-strong: #ffffff1f;
+  --fc-classic-today: #e8ab2514;
+  --fc-classic-now: var(--gold);
+  --fc-classic-highlight: #e8ab2533;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--text);
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/*
+  Struttura: menu laterale a sinistra, alto quanto la finestra, e accanto la pagina, che si stringe quando il menu è
+  aperto (la pagina scorre con la finestra, il menu resta fermo). Sotto i 768 pixel, soglia ripetuta in menu.ts, il menu
+  si apre sopra la pagina, con uno sfondo scuro che lo chiude al tocco.
+
+  Apertura e chiusura animate (AppMenu.vue, MenuButton.vue): la colonna passa da 0 alla sua larghezza mentre la «O con
+  le gambette» del logo corre dal pulsante della barra al suo posto in fondo al logo e le lettere si scoprono dietro di
+  lei. Le transizioni hanno tutte la stessa durata e la stessa curva, e partono insieme dal cambio della classe
+  app-menu-open: così O, lettere e colonna restano allineate in ogni fotogramma. Lo scambio fra la O del pulsante e
+  quella del logo avviene con visibility, subito all'apertura e alla fine della chiusura, quando le due coincidono.
+  Misure del logo nel menu: largo 200 px (la colonna da 232 meno 16 per lato), alto 50, cioè il viewBox 760 × 190 per
+  200/760. Cambiando la larghezza della colonna vanno ricalcolati i valori qui sotto.
+*/
+:root {
+  --menu-width: 232px;
+  --menu-time: 300ms;
+  --menu-ease: cubic-bezier(.4, 0, .2, 1);
+  /*
+    Spostamento della O dal suo posto nel logo al centro del pulsante della barra: il centro del cerchio (ruotato) è a
+    701 unità del viewBox, cioè 184,5 px dal bordo del logo; il pulsante (38 px) ha il centro a 19 px dallo stesso bordo.
+    Arrotondato al pixel intero: con mezzo pixel la O in movimento e quella ferma del pulsante uscivano sfumate in modo
+    diverso, e il passaggio dall'una all'altra si vedeva.
+  */
+  --logo-o-shift: -166px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --menu-time: 0s; }
+}
+.app-shell { display: flex; min-height: 100vh; }
+.app-page { flex: 1; min-width: 0; }
+/* La colonna non ritaglia: la O del logo, a colonna ancora stretta, sta sopra la barra della pagina (z-index). */
+.app-menu {
+  position: sticky; top: 0; z-index: 30; flex: none; align-self: flex-start;
+  display: flex; flex-direction: column; width: 0; height: 100vh; height: 100dvh;
+  background: var(--night-deep); box-shadow: inset -1px 0 var(--line);
+  transition: width var(--menu-time) var(--menu-ease);
+}
+.app-menu-open { width: var(--menu-width); }
+/* Logo: alto quanto la barra della pagina, e ai due strati della stessa misura (lettere, O) la stessa posizione. */
+.app-brand {
+  position: relative; flex: none; height: 60px; pointer-events: none;
+  visibility: hidden; transition: visibility 0s var(--menu-time);
+}
+.app-menu-open .app-brand { visibility: visible; transition-delay: 0s; }
+.logo-layer { position: absolute; top: 0; left: 0; display: block; width: 200px; height: 50px; }
+.app-brand .logo-layer { left: 16px; }
+.app-brand-o { transform: translateX(var(--logo-o-shift)); transition: transform var(--menu-time) var(--menu-ease); }
+.app-menu-open .app-brand-o { transform: none; }
+/*
+  Le lettere si vedono fino al bordo sinistro delle linee di corsa della O (632,5 unità, 166,45 px): da chiuso quel
+  bordo è a 0,45 px, da aperto a 166,45. Il ritaglio va da un valore all'altro con la stessa curva dello spostamento.
+*/
+.app-brand-letters { clip-path: inset(0 199.55px 0 0); transition: clip-path var(--menu-time) var(--menu-ease); }
+.app-menu-open .app-brand-letters { clip-path: inset(0 33.55px 0 0); }
+.app-menu-body {
+  flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto;
+  visibility: hidden; transition: visibility 0s var(--menu-time);
+}
+.app-menu-open .app-menu-body { visibility: visible; transition-delay: 0s; }
+.app-menu-content { display: flex; flex-direction: column; width: var(--menu-width); min-height: 100%; }
+.app-menu-list.p-menu { flex: 1 0 auto; min-width: 0; border: 0; border-radius: 0; background: none; }
+.menu-link { display: flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px; color: inherit; text-decoration: none; cursor: pointer; }
+.menu-check { width: 14px; color: var(--gold); text-align: center; }
+/* Pagina mostrata: oro su un fondo appena dorato, diversa dalla voce sotto il mouse (più specifica del colore di OpenVue). */
+.app-menu .menu-link-current { background: #e8ab2526; color: var(--gold); font-weight: 600; }
+/* Numero della versione, discreto in fondo al menu. */
+.app-version { padding: 10px 16px 12px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.app-menu-backdrop { position: fixed; inset: 0; z-index: 39; background: #000000a0; }
+.menu-fade-enter-active, .menu-fade-leave-active { transition: opacity var(--menu-time) var(--menu-ease); }
+.menu-fade-enter-from, .menu-fade-leave-to { opacity: 0; }
+@media (max-width: 767px) {
+  .app-menu { position: fixed; top: 0; left: 0; z-index: 40; }
+  .app-menu-open { width: min(var(--menu-width), 85vw); box-shadow: inset -1px 0 var(--line), 0 0 24px #000a; }
+}
+
+/* Barra in alto */
+.toolbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px;
+  padding: 10px 16px;
+  background: var(--night-deep);
+  border-bottom: 1px solid var(--line);
+}
+/*
+  Pulsante che apre e chiude il menu laterale: sempre in alto a sinistra della barra (16 px dal bordo, 10 dall'alto, anche
+  se la riga è più alta), perché la sua O coincida con quella del logo nel menu. La O usa lo stesso strato del logo
+  (200 × 50, spostato di --logo-o-shift), messo nello stesso punto: 10 px più in alto del pulsante e 1 px più in là del suo
+  bordo trasparente, che OpenVue rimette sempre al passaggio del mouse. Senza ritaglio, perché la O sporge.
+*/
+.menu-button.p-button { flex: none; align-self: flex-start; width: 38px; height: 38px; padding: 0; overflow: visible; color: var(--text); }
+.menu-button-o {
+  top: -11px; left: -1px; transform: translateX(var(--logo-o-shift)); pointer-events: none;
+  visibility: visible; transition: visibility 0s var(--menu-time);
+}
+.menu-button-open .menu-button-o { visibility: hidden; transition-delay: 0s; }
+/* Le tre righe compaiono nella seconda metà dell'apertura, quando la O è già passata, e spariscono in fretta in chiusura. */
+.menu-button-bars { display: block; width: 18px; height: 14px; opacity: 0; transition: opacity calc(var(--menu-time) / 3); }
+.menu-button-open .menu-button-bars { opacity: 1; transition: opacity calc(var(--menu-time) / 2) linear calc(var(--menu-time) / 2); }
+/* Striscia che invita a ricaricare dopo un aggiornamento del server. */
+.update-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; padding: 8px 16px;
+  background: var(--gold); color: var(--night); font-weight: 600;
+}
+/* Stessa striscia, rossa, quando il collegamento con il server è interrotto. */
+.offline-bar { background: #c94a3f; color: #fff; }
+.offline-bar .update-reload { border-color: #fff; }
+.update-reload { padding: 3px 12px; border: 1px solid var(--night); border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.toolbar-nav { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.toolbar-nav .p-button-icon { display: none; }
+.toolbar-title { margin: 0 0 0 10px; font-size: 18px; font-weight: 600; white-space: nowrap; }
+.toolbar-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-left: auto; }
+.toolbar-total { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.toolbar-total strong { color: var(--gold); font-size: 18px; margin-left: 4px; }
+.toolbar-all { margin-left: 14px; }
+.toolbar-all [data-total] { margin-left: 4px; color: var(--text); }
+.toolbar-switch { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+
+/* Griglia */
+.calendar { padding: 0 8px 24px; }
+/* FullCalendar incolla l'intestazione in cima alla pagina: qui deve fermarsi sotto la barra. */
+.calendar [role="rowgroup"]:has([role="columnheader"]) { top: var(--toolbar-height, 0px) !important; background: var(--night); }
+.day-head { display: flex; justify-content: center; align-items: baseline; gap: 10px; padding: 4px 0; text-transform: capitalize; }
+.day-totals { display: inline-flex; align-items: baseline; gap: 6px; }
+.day-total { color: var(--gold); font-variant-numeric: tabular-nums; }
+/* Totale di tutte le ore del giorno: accanto alle fatturabili, meno in evidenza; dove manca lo spazio resta solo il primo. */
+.day-all { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .day-all { display: none; } }
+/* Ore non lavorative (fuori orario, pausa, giorni non lavorativi, da «Impostazioni»): più scure, con un tratteggio leggero. */
+.calendar .non-working { background: repeating-linear-gradient(135deg, #0000 0 7px, #ffffff07 7px 14px), #00000059; }
+/*
+  Festività nazionali (classe «holiday» su intestazione, colonna e cella del mese): fondo rosato su tutto il giorno, data e
+  nome della festa in rosso. Il rosso è quello dei giorni festivi sui calendari di carta, distinto dall'oro delle ore.
+*/
+.calendar .holiday { background-color: var(--holiday-tint); }
+.calendar .holiday .day-head > span:first-child,
+.calendar .holiday .month-day > span:last-child { color: var(--holiday); font-weight: 600; }
+.holiday-name { overflow: hidden; color: var(--holiday); font-size: 12px; font-weight: 600; text-overflow: ellipsis; text-transform: none; white-space: nowrap; }
+/* Nella settimana e nel giorno il nome va a capo sotto la data, su una riga sua. */
+.day-head { flex-wrap: wrap; }
+.day-head .holiday-name { flex-basis: 100%; text-align: center; }
+/* Il tema lascia una striscia vuota a destra di ogni giorno: le voci usano tutta la colonna (classe data al calendario). */
+.calendar .lane-events { margin-inline: 1px; }
+
+/* Mese: una riga per voce, e accanto al numero del giorno le sue ore. */
+.month-day { display: inline-flex; align-items: baseline; gap: 8px; max-width: 100%; }
+/* Nelle celle strette il nome della festività si accorcia con i puntini invece di uscire dalla cella. */
+.calendar .month-top { min-width: 0; }
+.month-day > span { flex: none; }
+.month-day > .holiday-name { flex: 0 1 auto; min-width: 0; }
+.calendar-month .entry-text { display: none; }
+/* Sul telefono la colonna è stretta: meglio il nome del progetto che l'orario. */
+@media (max-width: 700px) { .calendar-month .entry-time { display: none; } }
+
+/*
+  Blocco di una voce; --client è il colore del cliente, nella banda a sinistra, --project quello del progetto, nel fondo
+  e nel contorno. Fatturabile: fondo pieno e segno €; non fatturabile: solo il contorno tratteggiato.
+*/
+.entry {
+  height: 100%; display: flex; flex-direction: column; overflow: hidden;
+  padding: 1px 5px 1px 6px;
+  border-left: 4px solid var(--client, var(--muted));
+  border-radius: 3px;
+  color: var(--text);
+  font-size: 12px; line-height: 1.25;
+}
+.entry-billable { background: color-mix(in srgb, var(--project) 42%, var(--night)); }
+.entry-unbillable { border: 1px dashed var(--project); border-left: 4px solid var(--client); }
+.billable-mark {
+  display: inline-block; min-width: 14px; margin-right: 3px; padding: 0 3px; border-radius: 3px;
+  background: var(--gold); color: var(--night-deep); font-size: 10px; font-weight: 700; line-height: 14px; text-align: center;
+}
+/* Progetto a forfait: stesso posto e stesso fondo del segno €, ma con l'icona del pacchetto, perché le ore non fanno importo. */
+.fixed-mark { padding: 0 2px; vertical-align: -2px; }
+.fixed-mark svg { display: block; width: 10px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
+.entry-head { display: flex; align-items: baseline; gap: 6px; flex: none; min-width: 0; }
+.entry-project { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.entry-time { flex: none; margin-left: auto; opacity: .75; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.entry-hours { opacity: 1; color: var(--gold); font-weight: 700; }
+.entry-card-hours { color: var(--gold); font-size: 15px; }
+.entry-text { opacity: .9; overflow: hidden; min-height: 0; }
+.entry-running { outline: 1px dashed var(--gold); outline-offset: -1px; }
+/*
+  Riquadro della fascia oraria sopra il blocco in movimento. Il blocco taglia ciò che esce dai suoi bordi: durante il
+  gesto (copia in movimento, con il riquadro dentro) lo lascia uscire.
+*/
+.entry:has(.drag-tip) { overflow: visible; }
+.drag-tip {
+  position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 50;
+  display: grid; gap: 2px; width: max-content; padding: 5px 9px;
+  background: var(--night-deep); border: 1px solid var(--gold); border-radius: 6px; box-shadow: 0 6px 18px #0009;
+  color: var(--text); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none;
+}
+.drag-tip strong { color: var(--gold); font-size: 15px; }
+.drag-tip-was { color: var(--muted); font-size: 12px; }
+.entry { position: relative; }
+.entry-mirror { background: #e8ab2540; border-left-color: var(--gold); font-variant-numeric: tabular-nums; }
+
+/* Voce fatturata: oro rigato con lucchetto, a colpo d'occhio diversa da ogni colore di progetto. */
+.entry-invoiced {
+  background: repeating-linear-gradient(135deg, #6b4e12 0 7px, #58400f 7px 14px);
+  border-left-color: var(--gold);
+  color: var(--cream);
+}
+.entry-lock { width: 10px; height: 11px; margin-right: 3px; vertical-align: -1px; }
+
+/*
+  Casetta dei progetti personali: piccola e attenuata, dopo la sigla nelle tabelle e nelle tendine, prima della sigla
+  nel titolo della voce e della sua scheda; sul fondo colorato della voce prende il colore del testo, più tenue.
+*/
+.personal-icon { flex: none; width: 11px; height: 11px; margin-left: 6px; color: var(--muted); vertical-align: -1px; }
+.entry-project .personal-icon, .entry-card-title .personal-icon { margin: 0 3px 0 0; }
+.entry .personal-icon { color: inherit; opacity: .75; }
+
+/* Scheda della voce al passaggio del mouse: non intercetta il mouse e sui dispositivi a tocco non compare. */
+.entry-card {
+  position: fixed; z-index: 1000; display: grid; gap: 8px;
+  width: max-content; min-width: 260px; max-width: min(380px, calc(100vw - 16px));
+  padding: 12px 14px; background: var(--night-deep); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 8px 24px #0008; color: var(--text); pointer-events: none;
+}
+.entry-card-title { margin: 0; font-size: 14px; }
+.entry-card dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font-size: 13px; }
+.entry-card dt { color: var(--muted); }
+.entry-card dd { margin: 0; }
+.entry-card p { margin: 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; white-space: pre-line; overflow-wrap: anywhere; }
+.entry-card .entry-card-note { color: var(--muted); font-style: italic; }
+.entry-card-note-label { display: block; font-style: normal; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+@media (hover: none) { .entry-card { display: none; } }
+
+/* Finestra della voce */
+.entry-dialog { width: min(520px, calc(100vw - 24px)); }
+/* La finestra della voce ha più campi: sul computer si allarga. */
+.entry-dialog-wide { width: min(680px, calc(100vw - 24px)); }
+/*
+  Orari a tendina (menu del browser): aspetto proprio, uguale a quello dei campi, perché lo stile dei campi di OpenVue arriva
+  solo nelle pagine che hanno un suo campo di testo. La freccia resta: dice che è una scelta.
+*/
+/* Tendine native con lo stesso aspetto dei campi: orari («time-select») e scelte brevi come lingua e Paese («native-select»). */
+select.p-inputtext.time-select, select.p-inputtext.native-select {
+  appearance: auto; width: 100%; min-height: 40px; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--night-deep); color: var(--text);
+  font: inherit; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+select.p-inputtext.time-select:focus-visible, select.p-inputtext.native-select:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+select.p-inputtext.time-select:disabled, select.p-inputtext.native-select:disabled { opacity: .6; cursor: default; }
+.time-select option, .native-select option { background: var(--night-deep); color: var(--text); }
+/* Pagina «Impostazioni»: un riquadro per gruppo di impostazioni. */
+.settings { padding: 16px; }
+.settings-card { max-width: 560px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--night-deep); }
+.settings-card + .settings-card { margin-top: 16px; }
+.settings-title { margin: 0; font-size: 16px; }
+.settings-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.settings-days { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; border: 0; }
+.settings-days legend { width: 100%; margin-bottom: 6px; }
+.settings-day { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.settings-day input { accent-color: var(--gold); }
+.settings-actions { display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
+.billable-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.dialog-fixed { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: 13px; }
+.dialog-fixed .fixed-mark { flex: none; margin-top: 1px; }
+.entry-dialog-hours { align-self: center; color: var(--gold); font-size: 20px; font-variant-numeric: tabular-nums; }
+.dialog-form { display: grid; gap: 14px; }
+.field { display: grid; gap: 5px; min-width: 0; }
+/* field-label: titolo di un campo che non è una casella, per esempio una scelta a pulsanti. */
+.field label, .field-label { color: var(--muted); }
+.field-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 10px; }
+.dialog-form .p-selectbutton { display: flex; }
+.dialog-form .p-togglebutton { flex: 1 0 auto; white-space: nowrap; }
+.field-switch { display: inline-flex; align-items: center; gap: 8px; }
+/* Spiegazione di una riga sotto un interruttore. */
+.field-hint { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.dialog-invoiced { margin: 0 0 14px; padding: 8px 10px; border-left: 4px solid var(--gold); background: #e8ab2522; color: var(--cream); }
+.dialog-confirm { width: 100%; margin: 0 0 6px; color: var(--cream); }
+.dialog-spacer { flex: 1; }
+.entry-dialog .p-dialog-footer { flex-wrap: wrap; align-items: center; }
+
+/* Progetti e clienti: una tabella per pagina. catalog-table e catalog-scroll servono anche a esportazione e fatture. */
+.catalog { padding: 20px 16px 48px; max-width: 1280px; margin-inline: auto; }
+.catalog-scroll { overflow-x: auto; }
+.catalog-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.catalog-table th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.catalog-table td { padding: 5px 10px; border-bottom: 1px solid #2a3142; white-space: nowrap; }
+.catalog-table .number { text-align: right; }
+.catalog-table .actions { text-align: right; padding-block: 0; }
+.catalog-table tr.archived { opacity: .55; }
+.link { background: none; border: 0; padding: 0; color: var(--gold); font: inherit; font-weight: 600; cursor: pointer; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+/* Pallino a due colori: il centro è il progetto, l'anello (--client) il suo cliente, come banda e fondo delle voci. */
+.swatch-duo { width: 12px; height: 12px; border: 2.5px solid var(--client); vertical-align: -1px; }
+.missing { color: var(--muted); font-style: italic; }
+/* Testo secondario accanto a quello principale, per esempio la sigla dopo la denominazione completa. */
+.muted { color: var(--muted); }
+.color-input { width: 100%; height: 38px; padding: 2px; background: transparent; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+/* Colore di un cliente o di un progetto nella sua finestra: campo stretto, accanto lo stato e l'azione per cambiarlo. */
+.color-field { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 38px; }
+.color-field .color-input { flex: none; width: 64px; }
+.color-field .swatch { margin-right: 0; }
+
+/*
+  Esportazione e ore fatturate: pannello dei filtri con le scorciatoie del periodo, tabella per cliente e progetto con
+  le spunte, piede con i totali della selezione; conteggi fatturati divisi per anno. Riusa catalog-table e catalog-scroll.
+*/
+.billing { display: grid; gap: 14px; padding: 18px 16px 48px; max-width: 1280px; margin-inline: auto; }
+.billing-filters {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px 16px; align-items: end;
+  padding: 14px; background: var(--night-deep); border: 1px solid var(--line); border-radius: 8px;
+}
+/* Le scelte a pulsanti restano su una riga e alte quanto le caselle accanto. */
+.billing-filters .p-selectbutton { display: flex; }
+.billing-filters .p-togglebutton { flex: 1 0 auto; white-space: nowrap; }
+.billing-wide { grid-column: 1 / -1; }
+.billing-label { color: var(--muted); }
+.billing-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.billing-chip {
+  padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--night); color: var(--muted); font: inherit; white-space: nowrap; cursor: pointer;
+}
+.billing-chip:hover { color: var(--text); }
+.billing-chip.on { border-color: var(--gold); background: var(--gold); color: var(--night-deep); font-weight: 600; }
+.billing-range { margin-left: 4px; color: var(--muted); }
+.billing-result { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-width: 0; }
+.billing-table th { padding: 8px 10px; background: var(--night-deep); font-size: 12px; }
+.billing-table td { padding: 7px 10px; vertical-align: top; }
+.billing-table .billing-check { width: 1%; }
+.billing-table input[type="checkbox"] { width: 15px; height: 15px; margin: 2px 0 0; accent-color: var(--gold); cursor: pointer; }
+.billing-table .billing-name { white-space: normal; min-width: 260px; }
+.billing-table tr.excluded td { opacity: .55; }
+.billing-client td { background: #ffffff08; font-weight: 600; }
+.billing-client .muted { font-weight: 400; }
+.billing-line td { color: var(--muted); font-size: 13px; padding-block: 4px; }
+.billing-line td.billing-name { padding-left: 34px; }
+/* Etichette di una riga dell'anteprima, quando il file le comprende. */
+.billing-tags { margin-left: 6px; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 11px; letter-spacing: .03em; }
+.billing-toggle { margin-left: 2px; padding: 0 4px; background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; }
+.billing-toggle:hover { color: var(--text); }
+/* Intestazione di un anno fra le ore fatturate: l'anno si legge come il resto della riga, non come una freccina. */
+.billing-year .billing-toggle { margin: 0; padding: 0; color: var(--text); }
+.billing-warn { display: block; color: #f0b46a; font-size: 12px; }
+/* Dato mancante che si completa con un clic: stesso giallo dell'avviso, con il più in grassetto. */
+.billing-add { padding: 0; border: 0; background: none; color: #f0b46a; font: inherit; text-align: left; cursor: pointer; }
+.billing-warn.billing-add { font-size: 12px; }
+.billing-add:hover, .billing-add:focus-visible { text-decoration: underline; }
+.billing-add-plus { font-weight: 700; }
+/* Descrizioni dell'anteprima che aprono la finestra della voce: restano testo, sottolineate solo al passaggio. */
+.billing-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.billing-open:hover, .billing-open:focus-visible { color: var(--text); text-decoration: underline; }
+/* Riga sotto il nome del progetto, per esempio la dicitura del forfait. */
+.billing-sub { display: block; font-size: 12px; }
+.billing-note { flex-basis: 100%; margin: 0; font-size: 12px; }
+.billing-empty { padding: 18px 10px; color: var(--muted); text-align: center; }
+.billing-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+  padding: 12px 14px; background: var(--night-deep); border-top: 1px solid var(--line);
+}
+.billing-total { margin: 0 auto 0 0; }
+.billing-total strong { margin: 0 14px 0 6px; color: var(--gold); font-size: 20px; font-variant-numeric: tabular-nums; }
+.billing-tag { padding: 1px 8px; border: 0; border-radius: 999px; background: #e8ab2526; color: var(--cream); font: inherit; font-size: 12px; cursor: pointer; }
+.billing-quiet { padding: 0; background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; }
+.billing-quiet:hover { color: var(--text); }
+.billing .link:disabled, .billing-quiet:disabled { opacity: .5; cursor: default; }
+.billing-summary { margin: 0; }
+.billing-summary strong { color: var(--gold); }
+
+/*
+  Esportazione, vista «Grafico» (ExportChart): totali, una colonna per giorno con un blocco per voce, legenda dei progetti.
+  Il colore del blocco (--project) arriva dal servizio; rigatura della voce fatturata, tratteggio della non fatturabile e
+  passaggio del mouse sono sovrapposizioni scure o chiare semitrasparenti, mai tinte calcolate qui. --plot è l'altezza
+  delle colonne, la stessa di PLOT_PX nel componente.
+*/
+.billing-views { display: flex; }
+.chart-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; padding: 14px 16px 6px; font-variant-numeric: tabular-nums; }
+.chart-sum > div { display: flex; align-items: baseline; gap: 8px; }
+.chart-sum strong { font-size: 20px; font-weight: 600; }
+.chart-sum-amount strong { color: var(--gold); }
+.chart-sum-when { margin-left: auto; color: var(--muted); font-size: 13px; }
+.chart-message { margin: 10px 16px 18px; padding: 10px 12px; border-left: 3px solid var(--gold); background: #e8ab2514; color: var(--cream); }
+.chart-area { padding: 4px 16px 10px; }
+.chart-scroll { overflow-x: auto; padding-bottom: 4px; scrollbar-color: #434b60 transparent; }
+.chart-grid { --plot: 300px; display: grid; }
+.chart-grid > div { min-width: 0; }
+/* L'asse resta fermo a sinistra quando il grafico scorre di lato. */
+.chart-axis { position: sticky; left: 0; z-index: 3; background: var(--night); }
+.chart-axis-plot { height: var(--plot); }
+.chart-axis-plot span { position: absolute; right: 6px; transform: translateY(50%); color: var(--muted); font-size: 11px; }
+.chart-axis-week { padding: 5px 6px 0 0; border-top: 1px solid #2a3142; color: var(--muted); font-size: 10.5px; text-align: right; }
+.chart-week-start { border-left: 1px solid var(--line); }
+.chart-weekend { background-color: #ffffff07; }
+.chart-day-total {
+  display: flex; align-items: flex-end; justify-content: center; height: 20px; padding-bottom: 3px;
+  font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+/* Colonna del giorno: i blocchi si impilano dal basso; le linee guida cadono ogni due ore (--steps è il loro numero). */
+.chart-column {
+  display: flex; flex-direction: column-reverse; height: var(--plot); padding: 0 3px; border-bottom: 1px solid var(--line);
+  background-image: linear-gradient(to top, #ffffff12 1px, transparent 1px);
+  background-size: 100% calc(var(--plot) / var(--steps)); background-position: bottom;
+}
+.chart-drop { outline: 2px dashed var(--gold); outline-offset: -2px; background-color: #e8ab2518; }
+.chart-block {
+  position: relative; flex: none; display: block; width: 100%; min-height: 6px; padding: 0;
+  border: 0; border-top: 1px solid var(--night); background: var(--project); cursor: pointer;
+}
+@media (pointer: fine) { .chart-block:not(.chart-invoiced) { cursor: grab; } }
+.chart-block:hover { box-shadow: inset 0 0 0 100vmax #ffffff26; }
+.chart-block:focus-visible { z-index: 2; outline: 2px solid var(--cream); outline-offset: 1px; }
+/* Voce fatturata: righe scure sopra il colore del progetto, con il lucchetto. */
+.chart-invoiced { background: repeating-linear-gradient(135deg, transparent 0 4px, #161a24a6 4px 8px), var(--project); }
+.chart-unbillable::after { content: ""; position: absolute; inset: 2px; border: 1px dashed #161a24d9; pointer-events: none; }
+.chart-lock {
+  position: absolute; left: 50%; top: 50%; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; padding: 3px 3.5px;
+  border-radius: 50%; background: #161a24d0; color: var(--cream); pointer-events: none;
+}
+.chart-block.chart-dim { opacity: .18; }
+.chart-dragged { opacity: .3; }
+.chart-day-label { display: flex; flex-direction: column; align-items: center; padding: 5px 0 4px; line-height: 1.15; }
+.chart-day-label span { color: var(--muted); font-size: 11px; }
+.chart-day-label b { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart-day-label small { color: var(--gold); font-size: 10px; }
+.chart-day-label.chart-weekend b { color: var(--muted); font-weight: 500; }
+/* Festività nazionali: fondo e giorno come nel calendario, anche di sabato o domenica (per questo vengono dopo). */
+.chart-holiday { background-color: var(--holiday-tint); }
+.chart-day-label.chart-holiday span,
+.chart-day-label.chart-holiday b { color: var(--holiday); font-weight: 600; }
+.chart-week { padding: 5px 4px 2px 6px; border-top: 1px solid #2a3142; line-height: 1.2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.chart-week b { display: block; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart-week span { color: var(--muted); font-size: 10.5px; }
+.chart-legend { padding: 10px 16px 14px; border-top: 1px solid var(--line); }
+.chart-legend-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 4px 12px; }
+.chart-legend-item {
+  display: grid; grid-template-columns: 12px minmax(0, 1fr) auto auto; align-items: baseline; gap: 2px 10px;
+  padding: 6px 8px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--text);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.chart-legend-item:hover { background: #ffffff08; }
+.chart-legend-item[aria-pressed="true"] { border-color: var(--gold); background: #e8ab2514; }
+.chart-legend-item.chart-dim { opacity: .4; }
+.chart-swatch { align-self: start; width: 12px; height: 12px; margin-top: 4px; border-radius: 3px; background: var(--project); }
+.chart-legend-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chart-legend-name small { display: block; overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; }
+.chart-legend-hours { font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart-legend-hours .muted { font-weight: 400; }
+.chart-legend-amount { min-width: 76px; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; text-align: right; }
+.chart-legend-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+.chart-legend-key i { display: inline-block; width: 22px; height: 12px; margin-right: 6px; border-radius: 2px; vertical-align: -2px; }
+.chart-key-invoiced { background: repeating-linear-gradient(135deg, transparent 0 4px, #161a24a6 4px 8px), var(--muted); }
+.chart-key-unbillable { background: var(--muted); outline: 1px dashed #161a24; outline-offset: -3px; }
+.chart-legend-clear { margin-left: auto; }
+/* Suggerimento al passaggio sopra un blocco: non intercetta il mouse e sui dispositivi a tocco non compare. */
+.chart-tip {
+  position: fixed; z-index: 1000; max-width: 290px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px;
+  background: #0f1219f2; box-shadow: 0 6px 20px #0008; color: var(--text); font-size: 12.5px; pointer-events: none;
+}
+.chart-tip-project { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.chart-tip-project i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--project); }
+.chart-tip-project .muted { font-weight: 400; }
+.chart-tip-description { margin: 3px 0; overflow-wrap: anywhere; }
+.chart-tip b { color: var(--text); font-variant-numeric: tabular-nums; }
+.chart-tip-invoiced { margin-top: 3px; color: var(--gold); }
+@media (hover: none) { .chart-tip { display: none; } }
+/* Copia del blocco che segue il puntatore durante il trascinamento. */
+.chart-ghost { position: fixed; z-index: 1001; border-radius: 2px; background: var(--project); opacity: .85; box-shadow: 0 6px 18px #000a; pointer-events: none; }
+body.chart-dragging, body.chart-dragging * { cursor: grabbing !important; user-select: none; }
+.chart-undo { margin-top: 6px; }
+@media (max-width: 640px) {
+  .chart-sum strong { font-size: 18px; }
+  .chart-sum-when { width: 100%; margin-left: 0; }
+  .chart-legend-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/*
+  Ore macchina e cartelle di lavoro. Titolo di una tabella dentro il suo riquadro; segno discreto dei giorni «scoperti»
+  (un indizio di ore da registrare, non un allarme); rimando alle cartelle da abbinare; percorsi delle cartelle e rami git,
+  che vanno a capo dove serve invece di allargare la pagina.
+*/
+.billing-heading { margin: 0; padding: 10px 10px 8px; background: var(--night-deep); border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+.machine-flag {
+  display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid #e8ab2559; border-radius: 999px;
+  color: var(--gold); font-size: 11px; font-weight: 400; line-height: 16px; vertical-align: 1px;
+}
+.machine-unmatched { margin: 0; padding: 8px 12px; border-left: 3px solid var(--line); background: var(--night-deep); }
+.machine-anomaly { border-left-color: var(--gold); }
+/* Cartelle temporanee: sezione che si apre e si chiude dal titolo, chiusa salvo anomalie. */
+.machine-temporary > summary { cursor: pointer; }
+.machine-temporary:not([open]) > summary { border-bottom: 0; }
+.machine-temporary-note { margin: 0; padding: 8px 10px; }
+.catalog-table .machine-folder, .catalog-table .machine-branch { overflow-wrap: anywhere; white-space: normal; }
+.machine-folder { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px; }
+.machine-detail-title { margin: 0; }
+.catalog-table td.billing-name:has(.machine-folder) { white-space: normal; }
+/* Progetti di una cartella abbinata: etichette che vanno a capo, ognuna con il pulsante che la toglie (due pressioni). */
+.catalog-table td:has(.machine-projects) { white-space: normal; }
+.machine-projects { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; }
+.machine-project {
+  display: inline-flex; align-items: center; gap: 4px; padding: 1px 2px 1px 9px; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--night); font-size: 13px; white-space: nowrap;
+}
+.machine-project.confirming { border-color: #f0b46a; }
+.machine-project-remove {
+  min-width: 22px; padding: 0 6px; background: none; border: 0; border-radius: 999px; color: var(--muted); font: inherit;
+  line-height: 20px; cursor: pointer;
+}
+.machine-project-remove:hover { color: var(--text); background: #ffffff12; }
+.machine-project.confirming .machine-project-remove { color: #f0b46a; font-weight: 600; }
+.machine-project-remove:disabled { opacity: .5; cursor: default; }
+.machine-project-hint { display: block; }
+/* Segno «ignorato»/«ignorata» di una segnalazione che l'utente ha chiesto di non vedere più: discreto, staccato dal nome. */
+.machine-dismissed { margin-left: 6px; font-size: 12px; }
+
+/*
+  Tabelle che sul telefono diventano schede: una riga per blocco, ogni cella con la sua etichetta (data-label) a sinistra
+  e il valore a destra; la prima cella, senza etichetta, fa da titolo. Così niente scorrimento di lato.
+*/
+@media (max-width: 640px) {
+  .stack-table thead { display: none; }
+  .stack-table, .stack-table tbody, .stack-table tr { display: block; }
+  .stack-table tr { padding: 8px 10px; border-bottom: 1px solid #2a3142; }
+  .stack-table td { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; border: 0; white-space: normal; text-align: right; }
+  .stack-table td::before { content: attr(data-label); color: var(--muted); text-align: left; }
+  .stack-table td:not([data-label]) { display: block; text-align: left; }
+  .stack-table td:not([data-label])::before { content: none; }
+  .stack-table td:empty, .stack-table .machine-day-filler { display: none; }
+  .stack-table .billing-name { min-width: 0; }
+  .stack-table td.actions { text-align: right; }
+  /* Progetti di una cartella: le etichette a destra dell'etichetta della cella, la richiesta di conferma sotto. */
+  .stack-table td:has(.machine-projects) { flex-wrap: wrap; }
+  .stack-table .machine-projects { justify-content: flex-end; margin-left: auto; }
+  .stack-table .machine-project-hint { flex-basis: 100%; text-align: left; }
+  /* Il fondo delle righe di riepilogo (giorno, totale) va sulla scheda intera, non sulle singole celle. */
+  .stack-table tr.billing-client { background: #ffffff08; }
+  .stack-table tr.billing-client td { background: none; }
+}
+
+/*
+  Pagina «Progetti» (ProjectsOverviewView.vue): riepilogo minimo nella barra, una sola riga per vista, filtro e legenda,
+  poi una delle tre viste e la banda di dettaglio a destra. Da 1024 pixel la pagina si stringe per far posto alla banda;
+  più in stretto la banda sta sopra il bordo destro, sotto i 600 occupa tutta la larghezza. Le ore sono in oro, la banda
+  di ogni progetto ha il colore del suo cliente (--band, calcolato dal servizio).
+*/
+:root { --band-width: 400px; }
+@media (min-width: 1024px) { .overview-page-band { padding-right: var(--band-width); } }
+.overview { display: grid; gap: 10px; padding: 12px 16px 48px; min-width: 0; }
+.overview-summary { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+.overview-summary b { color: var(--gold); font-weight: 600; }
+.overview-warn { color: #f0b46a; }
+.overview-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+/*
+  Scelte a pulsanti più basse e strette di quelle delle finestre: vista, filtro e legenda devono stare su una riga. Il tema
+  di OpenVue aggiunge i suoi stili dopo questo file: qui serve un selettore più specifico.
+*/
+.overview-filters .p-selectbutton .p-togglebutton { padding: 3px; font-size: 13px; white-space: nowrap; }
+.overview-filters .p-selectbutton .p-togglebutton .p-togglebutton-content { padding: 2px 7px; }
+.overview-view { display: inline-flex; align-items: center; gap: 6px; }
+.overview-view svg { flex: none; width: 13px; height: 13px; }
+.overview-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; color: var(--muted); font-size: 12px; }
+.overview-legend-scale { display: inline-flex; align-items: center; gap: 6px; }
+.overview-legend-steps { display: inline-flex; gap: 2px; }
+.overview-legend-steps .weeks-cell { width: 13px; height: 11px; border-radius: 2px; }
+.overview-warn-dot::before, .overview .stale::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #f0b46a; vertical-align: 1px;
+}
+.overview .stale { color: #f0b46a; }
+.overview-empty { padding: 24px 10px; color: var(--muted); text-align: center; list-style: none; }
+
+/* Segno della fase: quadratino del colore della famiglia, tratteggiato per «Fase da assegnare». */
+.phase-mark { display: inline-flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; color: var(--text); }
+.phase-mark i { flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--phase); }
+.phase-early { --phase: #b39ddb; }
+.phase-active { --phase: #7cc47f; }
+.phase-done { --phase: #d9dde6; }
+.phase-wait { --phase: #f0b46a; }
+.phase-pause { --phase: #7a849b; }
+.phase-closed { --phase: #495268; }
+.phase-unset { color: var(--muted); font-style: italic; }
+.phase-unset i { background: none; border: 1px dashed var(--muted); }
+
+/* Grafichino delle otto settimane (HoursBars.vue). */
+.hours-bars { display: block; width: 80px; height: 16px; }
+.hours-bars rect { fill: var(--gold); }
+.hours-bars .hours-bar-zero { fill: #363e51; }
+.hours-bars .hours-bar-partial { opacity: .55; }
+
+/* Vista «Settimane»: la vista misura la sua larghezza, e sotto i 640 pixel le righe passano a due piani. */
+.weeks { container-type: inline-size; min-width: 0; }
+.weeks-map { border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+.weeks-row {
+  display: grid; align-items: center; column-gap: 12px; grid-template-columns: minmax(180px, 2.3fr) minmax(0, 8fr) 58px 92px;
+  min-height: 42px; padding: 0 12px 0 10px; border-bottom: 1px solid #2a3142; border-left: 3px solid var(--band, transparent);
+}
+.weeks-cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+.weeks-head { min-height: 34px; background: var(--night-deep); border-bottom-color: var(--line); color: var(--muted); font-size: 12.5px; }
+.weeks-head .weeks-cells > span { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.weeks-head .weeks-now { color: var(--text); }
+.weeks-head small { display: block; margin-top: -2px; color: var(--muted); font-size: 10.5px; }
+.weeks-client {
+  display: flex; align-items: baseline; gap: 10px; padding: 8px 14px 2px 13px; border-left: 3px solid var(--band);
+  color: var(--muted); font-size: 13px;
+}
+.weeks-client b { color: var(--text); font-weight: 600; }
+.weeks-dormant { padding: 14px 14px 4px 13px; border-top: 1px dashed var(--line); font-weight: 600; }
+.weeks-dormant span { display: block; color: var(--muted); font-size: 12.5px; font-weight: 400; }
+.weeks-project { cursor: pointer; transition: background .12s, --age .2s; }
+.weeks-project:hover, .weeks-project:focus-visible { background: #ffffff08; }
+.weeks-project:focus-visible { outline-offset: -2px; }
+.weeks-project.selected { background: #272e3e; }
+.weeks-name { display: grid; gap: 1px; min-width: 0; padding: 4px 0; }
+.weeks-title { display: flex; align-items: center; min-width: 0; font-weight: 600; }
+.weeks-title > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.weeks-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-width: 0; color: var(--muted); font-size: 12px; }
+.weeks-shared { color: #7a849b; text-decoration: underline dotted; }
+.weeks-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.weeks-total { font-weight: 650; }
+/* Fonte delle ore mostrate, sotto il totale. */
+.weeks-total small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+.weeks-zero { color: #7a849b; font-weight: 400; }
+.weeks-days { color: var(--muted); font-size: 13px; }
+.weeks-cell {
+  display: flex; align-items: center; justify-content: center; height: 26px; overflow: hidden; border-radius: 3px;
+  background: #252c3a; color: var(--text); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.weeks-cell.level-1 { background: color-mix(in srgb, var(--gold) 22%, #252c3a); }
+.weeks-cell.level-2 { background: color-mix(in srgb, var(--gold) 40%, #252c3a); }
+.weeks-cell.level-3 { background: color-mix(in srgb, var(--gold) 60%, #252c3a); }
+.weeks-cell.level-4 { background: color-mix(in srgb, var(--gold) 82%, #252c3a); color: var(--night-deep); }
+.weeks-cell.level-5 { background: var(--gold); color: var(--night-deep); }
+.weeks-cells .weeks-now { box-shadow: inset 0 0 0 1px #ffffff14; }
+.weeks-foot { min-height: 40px; background: var(--night-deep); border-left-color: transparent; }
+.weeks-foot .weeks-name { font-size: 13px; font-weight: 600; }
+.weeks-foot .weeks-cell { height: 22px; background: none; border-top: 2px solid var(--gold); border-radius: 0; color: var(--gold); }
+.weeks-foot[data-weeks-total="human"] .weeks-cell { border-top-color: #b9c0cf; color: var(--text); }
+.weeks-foot .weeks-cell.weeks-zero { border-top-color: var(--line); color: #7a849b; }
+/*
+  Attenuazione per età (data-fade da 0 a 4, overview.ts fadeStep): nome e totale passano dal chiaro pieno verso il grigio,
+  le celle perdono colore e un po' di opacità, la banda del cliente sbiadisce. La riga sotto il mouse, con il fuoco o aperta
+  nella banda torna a colore pieno; --age è registrata perché il passaggio sfumi. La legenda usa le stesse regole.
+*/
+@property --age { syntax: '<number>'; inherits: true; initial-value: 0; }
+.weeks-project, .overview-age-sample { --age: 0; }
+.weeks-project[data-fade="1"], .overview-age-sample[data-fade="1"] { --age: .25; }
+.weeks-project[data-fade="2"], .overview-age-sample[data-fade="2"] { --age: .5; }
+.weeks-project[data-fade="3"], .overview-age-sample[data-fade="3"] { --age: .75; }
+.weeks-project[data-fade="4"], .overview-age-sample[data-fade="4"] { --age: 1; }
+.weeks-project:hover, .weeks-project:focus-visible, .weeks-project.selected { --age: 0; }
+.weeks-project { border-left-color: color-mix(in srgb, var(--band) calc(100% - var(--age) * 65%), var(--night)); }
+.weeks-project .weeks-title, .weeks-project .weeks-total:not(.weeks-zero) { color: color-mix(in srgb, var(--text) calc(100% - var(--age) * 80%), #7a849b); }
+.weeks-project .weeks-meta { opacity: calc(1 - var(--age) * .3); }
+.weeks-project .weeks-cells, .overview-age-sample { opacity: calc(1 - var(--age) * .55); filter: saturate(calc(1 - var(--age) * .85)); }
+@container (max-width: 640px) {
+  .weeks-row {
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name total" "name days" "cells cells";
+    row-gap: 4px; padding: 8px 10px 10px 9px;
+  }
+  .weeks-row > .weeks-name { grid-area: name; padding: 0; }
+  .weeks-row > .weeks-cells { grid-area: cells; }
+  .weeks-row > .weeks-total { grid-area: total; }
+  .weeks-row > .weeks-days { grid-area: days; font-size: 12px; }
+  .weeks-title > span { white-space: normal; }
+  .weeks-cell { height: 24px; font-size: 10px; }
+  .weeks-head { grid-template-areas: "cells cells"; padding-block: 6px; }
+  .weeks-head > .weeks-name, .weeks-head > .weeks-num { display: none; }
+  .weeks-head .weeks-cells > span { font-size: 10.5px; }
+  .weeks-foot { grid-template-areas: "name total" "cells cells"; }
+  .weeks-foot > .weeks-num:last-child { display: none; }
+}
+
+/* Vista «Elenco»: sotto i 720 pixel di larghezza della vista la riga diventa una scheda su tre righe. */
+.list-wrap { container-type: inline-size; min-width: 0; }
+.list { display: grid; margin: 0; padding: 0; list-style: none; }
+.list-divider {
+  display: flex; align-items: baseline; gap: 8px; margin: 16px 0 0; padding: 0 2px 5px; border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: 13px; font-weight: 600;
+}
+.list-divider:first-child { margin-top: 0; }
+.list-divider .muted { font-weight: 400; }
+.list-row { border-bottom: 1px solid #2a3142; border-left: 4px solid var(--band, var(--muted)); }
+.list-row.selected { background: #272e3e; }
+.list-head {
+  display: grid; width: 100%; align-items: center; gap: 4px 16px;
+  grid-template-columns: minmax(150px, 1.6fr) 150px 190px 92px minmax(0, 1.8fr);
+  padding: 8px 10px 8px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.list-head:hover { background: #ffffff08; }
+.list-name, .list-status { display: grid; gap: 1px; min-width: 0; }
+.list-title { display: flex; align-items: center; min-width: 0; font-weight: 600; }
+.list-title > span, .list-sub, .list-status-text, .list-next { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list-sub, .list-next { color: var(--muted); font-size: 12.5px; }
+.list-phase { min-width: 0; font-size: 13px; }
+.list-hours { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.list-hours .hours-bars { flex: none; width: 62px; height: 22px; }
+.list-total { color: var(--gold); font-size: 13px; font-variant-numeric: tabular-nums; }
+.list-total.zero { color: #7a849b; }
+.list-source { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+.list-when { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@container (max-width: 720px) {
+  .list-head {
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name when" "phase hours" "status status";
+    gap: 5px 12px; padding: 10px 10px 10px 12px;
+  }
+  .list-name { grid-area: name; }
+  .list-title > span { white-space: normal; }
+  .list-phase { grid-area: phase; }
+  .list-hours { grid-area: hours; justify-self: end; }
+  .list-when { grid-area: when; align-self: start; font-size: 13px; }
+  .list-status { grid-area: status; }
+}
+
+/* Vista «Fasi»: sotto i 900 pixel di larghezza della vista fasce e colonne si impilano. */
+.phases { container: phases / inline-size; min-width: 0; }
+.phases-bands { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 16px; }
+.phases-band { min-width: 0; }
+.phases-band-title { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.phases-rule { flex: 1; min-width: 24px; height: 1px; background: var(--line); }
+.phases-grid { display: grid; gap: 8px; align-items: start; }
+.phases-column { min-width: 0; border: 1px solid #2a3142; border-radius: 8px; background: #ffffff05; }
+.phases-still { border-style: dashed; border-color: #48506a; }
+.phases-head {
+  display: flex; align-items: flex-start; gap: 6px; min-height: 46px; margin: 0; padding: 8px 8px 7px;
+  border-bottom: 1px solid #2a3142; font-size: 13px; font-weight: 600; line-height: 1.25;
+}
+.phases-name { flex: 1; min-width: 0; }
+.phases-count { flex: none; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+/* Colonna vuota: una striscia stretta con il nome in verticale. */
+.phases-empty .phases-head {
+  writing-mode: vertical-rl; align-items: center; justify-content: flex-start; min-height: 200px; padding: 10px 0;
+  border-bottom: 0; color: var(--muted); font-weight: 500; white-space: nowrap;
+}
+.phases-empty .phases-name { flex: none; white-space: nowrap; }
+.phases-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100px, 100%), 1fr)); gap: 6px; padding: 6px; }
+.phases-still .phases-body, .phases-end .phases-body { grid-template-columns: repeat(auto-fill, minmax(min(138px, 100%), 1fr)); }
+.phases-tile {
+  display: grid; gap: 3px; align-content: start; min-width: 0; padding: 6px 7px 6px 8px;
+  border: 1px solid #2a3142; border-left: 3px solid var(--band); border-radius: 4px;
+  background: var(--night-deep); color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.phases-tile:hover { border-color: #4a5470; border-left-color: var(--band); background: #1b202c; }
+.phases-tile.selected, .phases-tile.selected:hover { border-color: #c9cede; border-left-color: var(--band); background: #262d3c; }
+.phases-title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+  font-size: 12.5px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere;
+}
+.phases-meta { overflow: hidden; color: var(--muted); font-size: 11px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.phases-hours { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.phases-hours .hours-bars { flex: 1; min-width: 0; }
+.phases-total { flex: none; color: var(--gold); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.phases-total.zero { color: #7a849b; font-weight: 400; }
+.phases-when { color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+@container phases (max-width: 899px) {
+  .phases-bands { display: block; }
+  .phases-band + .phases-band { margin-top: 18px; }
+  .phases-grid { display: block; }
+  .phases-column { margin-bottom: 8px; }
+  .phases-head { align-items: center; min-height: 0; padding: 10px; font-size: 14px; }
+  .phases-empty .phases-head { writing-mode: horizontal-tb; min-height: 0; padding: 8px 10px; font-size: 13px; }
+  .phases-body, .phases-still .phases-body, .phases-end .phases-body { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); }
+}
+
+/* Banda di dettaglio (ProjectBand.vue), fissa a destra, senza velo sulla pagina. */
+.band {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 35; display: flex; flex-direction: column; width: min(var(--band-width), 100vw);
+  background: var(--night-deep); border-left: 1px solid var(--line); box-shadow: -10px 0 28px #0008;
+}
+@media (min-width: 1024px) { .band { box-shadow: none; } }
+@media (max-width: 599px) { .band { width: 100vw; border-left: 0; box-shadow: none; } }
+.band-head { display: flex; align-items: flex-start; gap: 12px; padding: 14px 14px 12px 18px; border-top: 3px solid var(--band, var(--line)); border-bottom: 1px solid var(--line); }
+.band-title { flex: 1; min-width: 0; margin: 0; font-size: 17px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
+.band-title .personal-icon { margin: 0 6px 0 0; }
+.band-close {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0;
+  border: 1px solid var(--line); border-radius: 6px; background: none; color: var(--muted); cursor: pointer;
+}
+.band-close:hover { background: #ffffff0d; color: var(--text); }
+.band-body { display: flex; flex: 1; flex-direction: column; gap: 16px; min-height: 0; padding: 14px 18px 28px; overflow-y: auto; overscroll-behavior: contain; }
+/* Le sezioni non si schiacciano quando il contenuto supera l'altezza della banda: si scorre. */
+.band-body > * { flex-shrink: 0; }
+.band-tags { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; color: var(--muted); font-size: 13px; }
+.band-code { color: var(--text); font-weight: 600; }
+.band-stats { display: flex; gap: 1px; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--line); }
+.band-stat { display: grid; flex: 1 1 0; align-content: start; gap: 2px; min-width: 0; padding: 9px 10px 10px; background: var(--night); }
+.band-stat dt { color: var(--muted); font-size: 12px; }
+.band-stat dd { margin: 0; font-size: 15px; font-weight: 650; line-height: 1.25; }
+.band-stat small { display: block; margin-top: 2px; color: var(--muted); font-size: 11.5px; font-weight: 400; }
+.band-gold { color: var(--gold); font-variant-numeric: tabular-nums; }
+.band-warn { color: #f0b46a; }
+.band-unset { color: var(--muted); font-style: italic; font-weight: 500; }
+.band-body label .personal-icon { margin-left: 4px; }
+.band-refused { display: grid; justify-items: start; gap: 8px; margin-top: 6px; padding: 8px 10px; border-left: 3px solid #f0b46a; background: #f0b46a14; }
+.band-refused p { margin: 0; }
+.band-derive { display: grid; gap: 5px; width: 100%; }
+.band-derive > label { color: var(--muted); }
+.band-derive-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.band-derive-row .p-inputtext { flex: 1 1 140px; min-width: 0; }
+.band-section { display: grid; gap: 4px; }
+.band-section h3 { margin: 0; color: var(--muted); font-size: 12.5px; font-weight: 500; }
+.band-section p { margin: 0; overflow-wrap: anywhere; }
+.band-section p + h3 { margin-top: 8px; }
+.band-status { padding: 9px 12px; border-left: 3px solid var(--line); border-radius: 0 6px 6px 0; background: #ffffff08; }
+.band-sub { color: var(--muted); font-size: 12.5px; }
+.band-hours { padding: 10px 12px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--night); }
+.band-chart { display: grid; grid-template-columns: 58px repeat(8, minmax(0, 1fr)); align-items: end; gap: 12px 3px; margin: 6px 0 8px; }
+.band-chart-label { padding-bottom: 2px; color: var(--muted); font-size: 11.5px; }
+/* Il valore ha il colore della sua serie, così non si confonde con la barra della riga sopra. */
+.band-bar[data-band-hours="machine"] b:not(.zero) { color: var(--gold); }
+.band-bar[data-band-hours="human"] b:not(.zero) { color: #d9dde6; }
+.band-bar { display: grid; justify-items: center; gap: 2px; min-width: 0; font-variant-numeric: tabular-nums; }
+.band-bar b { font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+.band-bar b.zero { color: var(--muted); font-weight: 400; }
+.band-track { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 38px; border-bottom: 1px solid var(--line); }
+.band-fill { width: min(20px, 72%); border-radius: 3px 3px 0 0; }
+.band-fill-machine { background: var(--gold); }
+.band-fill-human { background: #b9c0cf; }
+.band-bar-partial .band-fill { opacity: .55; }
+.band-week { color: var(--muted); font-size: 10px; text-align: center; white-space: nowrap; }
+.band-folders { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; overflow-wrap: anywhere; }
+
+/*
+  Pagina «Diario» (DiaryView.vue): riusa il pannello dei filtri dell'esportazione (billing-filters). Sotto, la riga dei
+  totali, poi un riquadro per mese con l'intestazione che lo apre e lo chiude e una riga per voce: la banda a sinistra e
+  il segno dello stato sono quelli del calendario (oro da fatturare, oro rigato fatturata, tratteggio grigio non
+  fatturabile). La pagina misura la sua larghezza: sotto i 720 pixel la riga di una voce va su tre piani.
+*/
+.diary { container: diary / inline-size; }
+.diary-extras { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.diary-extra-select { min-width: min(260px, 100%); }
+.diary-spacer { flex: 1 1 auto; }
+.diary-link { text-decoration: underline dotted; text-underline-offset: 3px; }
+.diary-chip {
+  display: inline-flex; align-items: center; padding: 2px 4px 2px 10px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--night); font-size: 13px;
+}
+.diary-chip .swatch { margin-right: 6px; }
+.diary-chip-remove { padding: 0 6px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+.diary-chip-remove:hover { color: var(--text); }
+.diary-invite { margin: 0; padding: 22px 16px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); }
+.diary-totals { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; padding: 0 4px; font-variant-numeric: tabular-nums; }
+.diary-totals > span { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.diary-totals strong { font-size: 20px; font-weight: 600; }
+.diary-gold { color: var(--gold); }
+.diary-fixed { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 13px; }
+.diary-when { margin-left: auto; color: var(--muted); font-size: 13px; }
+.diary-month { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--night-deep); }
+.diary-month-head { margin: 0; font: inherit; }
+.diary-month-head button {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; width: 100%;
+  padding: 12px 16px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.diary-month-head button:hover { background: #ffffff06; }
+.diary-month-head button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.diary-month.open .diary-month-head { border-bottom: 1px solid var(--line); }
+.diary-caret { width: 12px; color: var(--muted); }
+.diary-month-name { font-size: 16px; font-weight: 600; }
+.diary-month-name::first-letter { text-transform: uppercase; }
+.diary-month-name small { margin-left: 8px; color: var(--muted); font-size: 13px; font-weight: 400; }
+.diary-month-hours { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.diary-month-sub {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; grid-column: 2 / -1;
+  color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.diary-split { display: flex; flex: none; width: 140px; height: 8px; overflow: hidden; border-radius: 3px; background: #2a3142; }
+.diary-split i { display: block; height: 100%; }
+.diary-split .todo { background: var(--gold); }
+.diary-split .invoiced { background: repeating-linear-gradient(135deg, #6b4e12 0 4px, #58400f 4px 8px); }
+.diary-split .unbillable { background: #7a849b; opacity: .5; }
+.diary-entries { margin: 0; padding: 0; list-style: none; }
+.diary-row {
+  display: grid; grid-template-columns: 58px 96px minmax(0, 1fr) 54px 190px; align-items: start; gap: 4px 14px; width: 100%;
+  padding: 10px 16px 10px 13px; border: 0; border-top: 1px solid #2a3142; border-left: 3px solid transparent;
+  background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.diary-entries li:first-child .diary-row { border-top: 0; }
+.diary-row:hover { background: #ffffff08; }
+/* Il pulsante del giorno apre la voce da tastiera: quando ha il fuoco si contorna tutta la riga, come prima. */
+.diary-row:has(.diary-open:focus-visible) { outline: 2px solid var(--gold); outline-offset: -2px; }
+.diary-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.diary-open:focus-visible { outline: none; }
+.diary-row-todo { border-left-color: var(--gold); }
+.diary-row-invoiced { border-left-color: #6b4e12; }
+.diary-row-invoiced .diary-desc, .diary-row-invoiced .diary-hours { color: #b9c0cf; }
+.diary-row-unbillable { border-left: 3px dashed #7a849b; }
+.diary-day { display: flex; align-items: baseline; gap: 6px; }
+.diary-day b { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.diary-day span, .diary-time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.diary-desc { min-width: 0; overflow-wrap: anywhere; }
+/*
+  Descrizione: chiusa mostra la prima riga, con i puntini se non ci sta; aperta va a capo come è scritta. Testo e freccetta
+  stanno in un blocco in linea largo al più quanto la colonna, così progetto ed etichette restano sulla stessa riga quando
+  c'è posto.
+*/
+.diary-summary { display: inline-flex; align-items: flex-start; gap: 2px; max-width: 100%; vertical-align: top; }
+.diary-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diary-text.open { white-space: pre-line; }
+.diary-more { flex: none; padding: 0 4px; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+.diary-more:hover, .diary-more:hover .diary-caret { color: var(--text); }
+.diary-project { display: inline-flex; align-items: center; margin-right: 8px; color: var(--muted); font-size: 12px; }
+.diary-project .swatch { width: 9px; height: 9px; margin-right: 6px; }
+.diary-note { display: block; margin-top: 5px; padding-left: 8px; border-left: 2px solid var(--line); color: var(--muted); font-size: 12.5px; white-space: pre-line; }
+.diary-hours { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.diary-state { display: flex; align-items: flex-start; gap: 8px; color: var(--muted); font-size: 12.5px; }
+.diary-state .billable-mark { flex: none; margin: 1px 0 0; }
+.diary-state-todo { color: var(--text); }
+/* Segni dello stato accanto al € del calendario (billable-mark): stessa misura, oro rigato con lucchetto e tratteggio grigio. */
+.invoiced-mark {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: 14px; height: 14px; margin-top: 1px;
+  border-radius: 3px; background: repeating-linear-gradient(135deg, #6b4e12 0 5px, #58400f 5px 10px); color: var(--cream);
+}
+.invoiced-mark .entry-lock { width: 8px; height: 10px; margin: 0; }
+.unbillable-mark {
+  display: inline-block; flex: none; min-width: 14px; height: 14px; margin-top: 1px; border: 1px dashed #7a849b; border-radius: 3px;
+  color: #7a849b; font-size: 10px; line-height: 12px; text-align: center;
+}
+@container diary (max-width: 720px) {
+  .diary-row {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "day time . hours" "desc desc desc desc" "state state state state";
+  }
+  .diary-day { grid-area: day; }
+  .diary-time { grid-area: time; align-self: center; }
+  .diary-hours { grid-area: hours; }
+  .diary-desc { grid-area: desc; }
+  .diary-state { grid-area: state; }
+  .diary-when { width: 100%; margin-left: 0; }
+  .diary-split { width: 90px; }
+}
+
+/* Sul telefono la barra andrebbe su più righe e ruberebbe metà schermo: scorre via, restano incollati i giorni. */
+@media (max-width: 700px) {
+  .toolbar { position: static; }
+}
+
+@media (max-width: 520px) {
+  .field-row { grid-template-columns: 1fr 1fr; }
+  .field-row .field:first-child { grid-column: 1 / -1; }
+  .toolbar-tools { margin-left: 0; }
+}

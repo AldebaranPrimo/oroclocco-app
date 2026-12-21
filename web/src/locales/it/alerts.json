@@ -1,0 +1,7 @@
+{
+  "noDescription": "Senza descrizione",
+  "timerTitle": "Timer acceso da più di {hours} ore",
+  "timerBody": "{what}. Se è dimenticato, si ferma dall'MCP.",
+  "dayTitle": "Oggi nessuna ora registrata",
+  "dayBody": "Su Oroclocco non c'è ancora nessuna voce di oggi."
+}

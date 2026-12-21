@@ -1,0 +1,23 @@
+{
+  "showArchived": "Show archived",
+  "newClient": "New client",
+  "client": "Client",
+  "name": "Code",
+  "fullName": "Full name",
+  "color": "Colour",
+  "rateColumn": "Rate",
+  "rate": "Hourly rate (€)",
+  "email": "Email",
+  "address": "Address",
+  "note": "Notes",
+  "personal": "Personal client",
+  "missing": "to be added",
+  "automatic": "automatic",
+  "archive": "Archive",
+  "restore": "Restore",
+  "useAutomatic": "Use the automatic colour",
+  "colorHint": "It is the stripe of the entries in the calendar and the base of the project shades.",
+  "personalHint": "Its projects are marked as personal and new entries start as not billable.",
+  "add": "Add",
+  "invalidRate": "The rate must be an amount in euros, for example 50 or 62.50."
+}

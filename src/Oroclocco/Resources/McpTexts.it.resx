@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Testi delle risposte degli strumenti MCP in italiano, traduzione di McpTexts.resx (inglese): stesse chiavi e stessi
+  segnaposto {0}, {1}. Una prova automatica confronta le due liste e fallisce se una chiave o un segnaposto manca.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Entry_Deleted" xml:space="preserve">
+    <value>Voce {0} cancellata.</value>
+  </data>
+  <data name="Client_Deleted" xml:space="preserve">
+    <value>Cliente {0} cancellato.</value>
+  </data>
+  <data name="Project_Deleted" xml:space="preserve">
+    <value>Progetto {0} cancellato.</value>
+  </data>
+  <data name="Task_Deleted" xml:space="preserve">
+    <value>Attività {0} cancellata.</value>
+  </data>
+  <data name="Tag_Deleted" xml:space="preserve">
+    <value>Etichetta {0} cancellata.</value>
+  </data>
+  <data name="Day_Dismissed" xml:space="preserve">
+    <value>Giorno {0} ignorato per i progetti {1}.</value>
+  </data>
+  <data name="Day_Restored" xml:space="preserve">
+    <value>Giorno {0} di nuovo segnalato per i progetti {1}.</value>
+  </data>
+  <data name="Folder_Dismissed" xml:space="preserve">
+    <value>Cartella {0} ignorata.</value>
+  </data>
+  <data name="Folder_Restored" xml:space="preserve">
+    <value>Cartella {0} di nuovo segnalata.</value>
+  </data>
+  <data name="Session_Deleted" xml:space="preserve">
+    <value>Sessione {0} cancellata.</value>
+  </data>
+  <data name="FolderProject_Removed" xml:space="preserve">
+    <value>Progetto {0} tolto dalla cartella {1}.</value>
+  </data>
+  <data name="FolderLink_Deleted" xml:space="preserve">
+    <value>Abbinamento {0} cancellato.</value>
+  </data>
+</root>

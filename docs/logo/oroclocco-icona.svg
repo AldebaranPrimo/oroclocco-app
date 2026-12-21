@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="oroclocco">
+  <!-- Icona di Oroclocco: la O con le gambe. Il contorno segue il tema chiaro o scuro, utile come icona del browser. -->
+  <style>
+    .contorno { stroke: #2a1b0a }
+    @media (prefers-color-scheme: dark) { .contorno { stroke: #fff4d6 } }
+  </style>
+  <circle class="contorno" cx="60" cy="50" r="38" fill="#e8ab25" stroke-width="11"/>
+  <path d="M60 50 V26 M60 50 L78 60" fill="none" stroke="#2a1b0a" stroke-width="8" stroke-linecap="round"/>
+  <g class="contorno" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 90 L34 104 L18 106"/><path d="M76 90 L88 106 L104 104"/>
+  </g>
+</svg>

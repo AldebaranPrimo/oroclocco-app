@@ -1,0 +1,26 @@
+{
+  "title": "Invoiced hours",
+  "intro": "The hour counts used for invoices, by year.",
+  "columns": {
+    "date": "Date",
+    "reference": "Reference",
+    "clientProjects": "Client and projects",
+    "hours": "Hours",
+    "amount": "Amount"
+  },
+  "count": "{n} count | {n} counts",
+  "editReference": "Edit the reference",
+  "addReference": "+ add",
+  "download": "Download",
+  "clearHint": "The hours go back to uninvoiced and can be changed again",
+  "clear": "Cancel invoicing",
+  "empty": "No invoiced hours.",
+  "referenceDialog": {
+    "header": "Invoice reference",
+    "invoiceOf": "Invoice of {date}, {client}.",
+    "reference": "Reference"
+  },
+  "entries": "{n} entry | {n} entries",
+  "clearMessage": "The hours of this count ({entries}, {hours} hours, {amount}, invoiced on {date}) go back to uninvoiced and can be changed again. The invoice date and reference are removed.",
+  "clearMessageWithReference": "The hours of this count ({entries}, {hours} hours, {amount}, invoiced on {date}, invoice {reference}) go back to uninvoiced and can be changed again. The invoice date and reference are removed."
+}

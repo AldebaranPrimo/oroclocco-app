@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Export, invoicing and report texts in English, the fallback language: the Excel file for the client (sheet, headers,
+  total, date formats), file names, preview warnings, the fixed fee wording and the error messages of exports, invoicing
+  and summaries. Read through IStringLocalizer<ExportTexts> (src/Oroclocco/Localization/ExportTexts.cs).
+  To add a language, copy this file as ExportTexts.<code>.resx and translate every value; keys and {0}, {1} stay the same.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Sheet_Name" xml:space="preserve">
+    <value>Hours summary</value>
+    <comment>Excel sheet name: at most 31 characters, none of : \ / ? * [ ]</comment>
+  </data>
+  <data name="Header_Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Header_Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Header_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Header_Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Header_ContactPerson" xml:space="preserve">
+    <value>Contact person</value>
+  </data>
+  <data name="Header_Duration" xml:space="preserve">
+    <value>Hours</value>
+    <comment>Column with the duration as hh:mm:ss</comment>
+  </data>
+  <data name="Header_Hours" xml:space="preserve">
+    <value>Hours (decimal)</value>
+  </data>
+  <data name="Header_Amount" xml:space="preserve">
+    <value>Amount (€)</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total ({0} - {1})</value>
+    <comment>{0} first day, {1} last day, written with Format_Date</comment>
+  </data>
+  <data name="Format_Date" xml:space="preserve">
+    <value>dd/MM/yyyy</value>
+    <comment>.NET custom date format of the days written as text (the total row)</comment>
+  </data>
+  <data name="Format_ExcelDate" xml:space="preserve">
+    <value>dd/mm/yyyy</value>
+    <comment>Excel number format of the Date column (Excel codes: mm is the month here); keep it equal to Format_Date</comment>
+  </data>
+  <data name="NoProject" xml:space="preserve">
+    <value>No project</value>
+  </data>
+  <data name="FileName_Invoice" xml:space="preserve">
+    <value>invoice</value>
+    <comment>Part of the file name Oroclocco_invoice_...: letters, digits, - and _ only</comment>
+  </data>
+  <data name="FileName_Hours" xml:space="preserve">
+    <value>hours</value>
+    <comment>Part of the file name Oroclocco_hours_...: letters, digits, - and _ only</comment>
+  </data>
+  <data name="FileName_Projects" xml:space="preserve">
+    <value>projects</value>
+    <comment>File name part for an export of several chosen projects</comment>
+  </data>
+  <data name="FileName_All" xml:space="preserve">
+    <value>all</value>
+    <comment>File name part for an export of every project</comment>
+  </data>
+  <data name="FileName_Project" xml:space="preserve">
+    <value>project</value>
+    <comment>File name part used when the client of the export has no name</comment>
+  </data>
+  <data name="FixedFee_WithQuantity" xml:space="preserve">
+    <value>fixed fee: {0} {1}, {2}</value>
+    <comment>{0} quantity, {1} unit (FixedFee_Day, _Days, _Hour or _Hours), {2} amount written with FixedFee_Money</comment>
+  </data>
+  <data name="FixedFee_AmountOnly" xml:space="preserve">
+    <value>fixed fee: {0}</value>
+    <comment>{0} amount written with FixedFee_Money</comment>
+  </data>
+  <data name="FixedFee_Money" xml:space="preserve">
+    <value>€{0}</value>
+    <comment>{0} amount with the separators of the language</comment>
+  </data>
+  <data name="FixedFee_Day" xml:space="preserve">
+    <value>day</value>
+    <comment>Used only when the quantity is exactly 1; every other quantity uses FixedFee_Days</comment>
+  </data>
+  <data name="FixedFee_Days" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="FixedFee_Hour" xml:space="preserve">
+    <value>hour</value>
+    <comment>Used only when the quantity is exactly 1; every other quantity uses FixedFee_Hours</comment>
+  </data>
+  <data name="FixedFee_Hours" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="Warning_MissingFullName" xml:space="preserve">
+    <value>Projects without a full name (the file shows the short name): {0}.</value>
+  </data>
+  <data name="Warning_MissingContactPerson" xml:space="preserve">
+    <value>Projects without a contact person: {0}.</value>
+  </data>
+  <data name="Warning_MissingRate" xml:space="preserve">
+    <value>Projects with billable hours but no rate (amount zero): {0}.</value>
+  </data>
+  <data name="Warning_EntriesWithoutProject" xml:space="preserve">
+    <value>Some entries have no project.</value>
+  </data>
+  <data name="Error_ReferenceRequired" xml:space="preserve">
+    <value>The invoice reference is required.</value>
+  </data>
+  <data name="Error_NoEntries" xml:space="preserve">
+    <value>Choose at least one entry.</value>
+  </data>
+  <data name="Error_InvalidBillableFilter" xml:space="preserve">
+    <value>Invalid billable filter: «{0}». Allowed values: {1}.</value>
+  </data>
+  <data name="Error_InvalidInvoicedFilter" xml:space="preserve">
+    <value>Invalid invoicing status filter: «{0}». Allowed values: {1}.</value>
+  </data>
+  <data name="Error_EndBeforeStart" xml:space="preserve">
+    <value>The end date cannot precede the start date.</value>
+  </data>
+  <data name="Error_InvoiceSearchNeedsInvoiced" xml:space="preserve">
+    <value>Invoice date and reference are searched only among invoiced entries: choose {0} or {1}.</value>
+  </data>
+  <data name="Error_InvoiceNeedsScope" xml:space="preserve">
+    <value>An export for an invoice must name a client or a project.</value>
+  </data>
+  <data name="Error_InvoiceWithInvoiced" xml:space="preserve">
+    <value>An export for an invoice cannot include entries already invoiced.</value>
+  </data>
+  <data name="Error_UnknownProject" xml:space="preserve">
+    <value>Project {0} does not exist.</value>
+  </data>
+  <data name="Error_InvalidGrouping" xml:space="preserve">
+    <value>Invalid grouping: «{0}». Allowed values: {1}.</value>
+  </data>
+  <data name="Report_NoGroup" xml:space="preserve">
+    <value>(none)</value>
+    <comment>Summary line of the entries without client, project or tag</comment>
+  </data>
+</root>

@@ -1,0 +1,26 @@
+{
+  "title": "Ore fatturate",
+  "intro": "I conteggi delle ore usati per le fatture, per anno.",
+  "columns": {
+    "date": "Data",
+    "reference": "Riferimento",
+    "clientProjects": "Cliente e progetti",
+    "hours": "Ore",
+    "amount": "Importo"
+  },
+  "count": "{n} conteggio | {n} conteggi",
+  "editReference": "Modifica il riferimento",
+  "addReference": "+ aggiungi",
+  "download": "Scarica",
+  "clearHint": "Le ore tornano da fatturare e si possono di nuovo modificare",
+  "clear": "Annulla fatturazione",
+  "empty": "Nessuna ora fatturata.",
+  "referenceDialog": {
+    "header": "Riferimento della fattura",
+    "invoiceOf": "Fattura del {date}, {client}.",
+    "reference": "Riferimento"
+  },
+  "entries": "{n} voce | {n} voci",
+  "clearMessage": "Le ore di questo conteggio ({entries}, {hours} ore, {amount}, fatturate il {date}) tornano da fatturare e si possono di nuovo modificare. Data e riferimento della fattura vengono cancellati.",
+  "clearMessageWithReference": "Le ore di questo conteggio ({entries}, {hours} ore, {amount}, fatturate il {date}, fattura {reference}) tornano da fatturare e si possono di nuovo modificare. Data e riferimento della fattura vengono cancellati."
+}

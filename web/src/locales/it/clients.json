@@ -1,0 +1,23 @@
+{
+  "showArchived": "Mostra archiviati",
+  "newClient": "Nuovo cliente",
+  "client": "Cliente",
+  "name": "Sigla",
+  "fullName": "Denominazione completa",
+  "color": "Colore",
+  "rateColumn": "Tariffa",
+  "rate": "Tariffa oraria (€)",
+  "email": "E-mail",
+  "address": "Indirizzo",
+  "note": "Note",
+  "personal": "Cliente personale",
+  "missing": "da indicare",
+  "automatic": "automatico",
+  "archive": "Archivia",
+  "restore": "Ripristina",
+  "useAutomatic": "Usa il colore automatico",
+  "colorHint": "È la banda delle voci nel calendario e la base delle sfumature dei progetti.",
+  "personalHint": "I suoi progetti sono evidenziati come personali e le voci nuove nascono non fatturabili.",
+  "add": "Aggiungi",
+  "invalidRate": "La tariffa deve essere un importo in euro, per esempio 50 oppure 62,50."
+}

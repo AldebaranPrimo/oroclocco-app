@@ -1,0 +1,16 @@
+# Fuori dall'immagine: dati, segreti, copie dei pacchetti e tutto ciò che si rigenera.
+.git
+.claude
+.playwright-mcp
+dati
+segreti
+esportazioni
+pacchetti
+prove
+tests
+**/bin
+**/obj
+**/node_modules
+**/test-results
+**/playwright-report
+src/Oroclocco/wwwroot

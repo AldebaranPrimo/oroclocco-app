@@ -1,0 +1,91 @@
+{
+  "title": "Esportazione",
+  "filters": "Filtri",
+  "period": "Periodo",
+  "periods": {
+    "thisMonth": "Questo mese",
+    "lastMonth": "Mese scorso",
+    "lastQuarter": "Trimestre scorso",
+    "thisYear": "Quest'anno",
+    "all": "Tutto",
+    "custom": "Dal… al…"
+  },
+  "fromDay": "Dal giorno",
+  "toDay": "Al giorno",
+  "client": "Cliente",
+  "allClients": "Tutti i clienti",
+  "projects": "Progetti",
+  "selectedProjects": "{0} progetti",
+  "allProjects": "Tutti ({count})",
+  "hours": "Ore",
+  "billable": {
+    "billable": "Fatturabili",
+    "non_billable": "Non fatt.",
+    "all": "Tutte"
+  },
+  "status": "Stato",
+  "invoiced": {
+    "uninvoiced": "Da fatturare",
+    "invoiced": "Fatturate",
+    "all": "Tutte"
+  },
+  "tags": "Etichette",
+  "selectedTags": "{0} etichette",
+  "allTags": "Tutte",
+  "text": "Testo nella descrizione",
+  "search": "Cerca…",
+  "file": "File",
+  "tagsInFile": "Etichette nel file",
+  "view": "Vista",
+  "viewTable": "Tabella",
+  "viewChart": "Grafico",
+  "columns": {
+    "date": "Data",
+    "project": "Progetto e descrizioni",
+    "contact": "Persona di riferimento",
+    "entries": "Voci",
+    "hours": "Ore",
+    "rate": "Tariffa",
+    "amount": "Importo"
+  },
+  "include": "Includi {name}",
+  "descriptionsOf": "Descrizioni di {name}",
+  "excluded": "(escluso)",
+  "missingFullName": "manca la denominazione completa",
+  "missingRate": "manca la tariffa",
+  "addContact": "Indica la persona di riferimento di {name}",
+  "toIndicate": "da indicare",
+  "rateInherited": "(cliente)",
+  "openEntry": "Apri la voce",
+  "noDescription": "Senza descrizione",
+  "empty": "Nessuna voce con questi filtri.",
+  "selectedTotal": "Selezionate {hours} Importo {amount}",
+  "datesInFile": "Date nel file",
+  "copySummary": "Copia riepilogo",
+  "downloadExcel": "Scarica Excel",
+  "exportForInvoice": "Esporta per fattura…",
+  "fixedNote": "I forfait sono indicati come informazione e restano fuori dai totali.",
+  "summary": {
+    "period": "Ore: {range}",
+    "project": "- {project}: {hours} ore{value}",
+    "total": "Totale: {hours} ore{amount}",
+    "totalFixedExcluded": "Totale: {hours} ore{amount} (forfait esclusi)"
+  },
+  "summaryCopied": "Riepilogo copiato",
+  "summaryCopiedDetail": "Si incolla in una mail o in un messaggio.",
+  "invoiceDone": "Esportazione per fattura riuscita",
+  "invoiceDoneDetail": "Le voci sono segnate come fatturate: ora si trovano in «Ore fatturate».",
+  "invoiceDialog": {
+    "header": "Esporta per fattura",
+    "selected": "Selezionate {hours} ore, importo {amount}.",
+    "date": "Data della fattura",
+    "reference": "Riferimento della fattura (facoltativo, si può aggiungere dopo)",
+    "warning": "Le voci del file verranno segnate come fatturate e bloccate: non si potranno modificare né cancellare finché non si annulla la fatturazione.",
+    "confirm": "Esporta e segna"
+  },
+  "missing": {
+    "fullName": "Denominazione completa",
+    "contactPerson": "Persona di riferimento",
+    "header": "{field} — {project}"
+  }
+}

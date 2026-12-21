@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Testi delle regole del registro in italiano, traduzione di DomainTexts.resx (inglese): stesse chiavi e stessi segnaposto
+  {0}, {1}. Una prova automatica confronta le due liste e fallisce se una chiave o un segnaposto manca. I codici in
+  maiuscolo (HOURLY, TO_INVOICE, IDEA...) sono i valori che il servizio accetta: non si traducono.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Time_InvalidInstant" xml:space="preserve">
+    <value>Orario non valido: «{0}». Formato atteso: 2026-11-09T09:30 oppure 2026-11-09T09:30:00+01:00.</value>
+  </data>
+  <data name="Time_Skipped" xml:space="preserve">
+    <value>L'orario {0} non esiste: cade nel salto del cambio d'ora.</value>
+  </data>
+  <data name="Time_Ambiguous" xml:space="preserve">
+    <value>L'orario {0} è doppio per il cambio d'ora: indica il fuso, per esempio +01:00.</value>
+  </data>
+  <data name="Date_Invalid" xml:space="preserve">
+    <value>Data non valida: «{0}». Formato atteso: 2026-11-09.</value>
+  </data>
+  <data name="Dates_EndBeforeStart" xml:space="preserve">
+    <value>La data finale non può precedere quella iniziale.</value>
+  </data>
+  <data name="Entries_LimitRange" xml:space="preserve">
+    <value>Il limite deve stare fra 1 e {0}.</value>
+  </data>
+  <data name="Entries_NegativeOffset" xml:space="preserve">
+    <value>Lo scostamento non può essere negativo.</value>
+  </data>
+  <data name="Timer_NoneRunning" xml:space="preserve">
+    <value>Nessun timer in corso.</value>
+  </data>
+  <data name="Entry_NotFound" xml:space="preserve">
+    <value>Voce {0} inesistente.</value>
+  </data>
+  <data name="Entry_Invoiced" xml:space="preserve">
+    <value>La voce {0} è fatturata il {1}: non si può modificare né cancellare. Togli prima il segno con clear_invoiced.</value>
+  </data>
+  <data name="Entry_EndBeforeStart" xml:space="preserve">
+    <value>La fine della voce non può precedere l'inizio.</value>
+  </data>
+  <data name="Entry_DescriptionTooLong" xml:space="preserve">
+    <value>La descrizione supera i {0} caratteri.</value>
+  </data>
+  <data name="Entry_InternalNoteTooLong" xml:space="preserve">
+    <value>La nota interna supera i {0} caratteri.</value>
+  </data>
+  <data name="Entry_StartRequired" xml:space="preserve">
+    <value>L'inizio è obbligatorio.</value>
+  </data>
+  <data name="Entry_EndRequired" xml:space="preserve">
+    <value>La fine è obbligatoria.</value>
+  </data>
+  <data name="Tags_NotFound" xml:space="preserve">
+    <value>Etichette inesistenti: {0}.</value>
+  </data>
+  <data name="Task_NotFound" xml:space="preserve">
+    <value>Attività {0} inesistente.</value>
+  </data>
+  <data name="Task_OtherProject" xml:space="preserve">
+    <value>L'attività {0} appartiene al progetto {1}, non a quello della voce.</value>
+  </data>
+  <data name="Task_HasEntries" xml:space="preserve">
+    <value>L'attività ha delle voci: archiviala invece di cancellarla.</value>
+  </data>
+  <data name="Client_NotFound" xml:space="preserve">
+    <value>Cliente {0} inesistente.</value>
+  </data>
+  <data name="Client_HasProjects" xml:space="preserve">
+    <value>Il cliente ha dei progetti: archivialo invece di cancellarlo.</value>
+  </data>
+  <data name="Project_NotFound" xml:space="preserve">
+    <value>Progetto {0} inesistente.</value>
+  </data>
+  <data name="Projects_NotFound" xml:space="preserve">
+    <value>Progetti {0} inesistenti.</value>
+  </data>
+  <data name="Project_Required" xml:space="preserve">
+    <value>Il progetto è obbligatorio.</value>
+  </data>
+  <data name="Projects_Required" xml:space="preserve">
+    <value>Indica almeno un progetto.</value>
+  </data>
+  <data name="Project_HasEntries" xml:space="preserve">
+    <value>Il progetto ha delle voci: archivialo invece di cancellarlo.</value>
+  </data>
+  <data name="Project_HasTasks" xml:space="preserve">
+    <value>Il progetto ha delle attività: cancellale prima, oppure archivia il progetto.</value>
+  </data>
+  <data name="Project_CodeExists" xml:space="preserve">
+    <value>Esiste già un progetto con il codice «{0}»: indicane un altro.</value>
+  </data>
+  <data name="Project_ClientChangeOne" xml:space="preserve">
+    <value>Il progetto ha {0} voce fatturata: non può cambiare cliente. Deriva un progetto nuovo sotto il cliente scelto.</value>
+  </data>
+  <data name="Project_ClientChangeMany" xml:space="preserve">
+    <value>Il progetto ha {0} voci fatturate: non può cambiare cliente. Deriva un progetto nuovo sotto il cliente scelto.</value>
+  </data>
+  <data name="Project_InvalidPhase" xml:space="preserve">
+    <value>Fase non valida: «{0}». Valori ammessi: IDEA (Idea), ANALYSIS (Analisi), QUOTE (Preventivo), DESIGN (Progettazione), DEVELOPMENT (In sviluppo), BETA (In beta), RELEASED (Rilasciato), EVOLUTION (Ripreso per un'evoluzione), WAITING_CLIENT (In attesa del cliente), PAUSED (In pausa), CLOSED (Chiuso).</value>
+  </data>
+  <data name="Project_InvalidBillingType" xml:space="preserve">
+    <value>Modo di fatturare non valido: «{0}». Valori ammessi: HOURLY (a ore), FIXED (forfait).</value>
+  </data>
+  <data name="Project_InvalidFixedUnit" xml:space="preserve">
+    <value>Unità del forfait non valida: «{0}». Valori ammessi: DAYS (giornate), HOURS (ore).</value>
+  </data>
+  <data name="Project_FixedAmountNotPositive" xml:space="preserve">
+    <value>L'importo del forfait deve essere maggiore di zero.</value>
+  </data>
+  <data name="Project_FixedQuantityNotPositive" xml:space="preserve">
+    <value>La quantità del forfait, se indicata, deve essere maggiore di zero.</value>
+  </data>
+  <data name="Project_FixedNeedsAmount" xml:space="preserve">
+    <value>Un progetto a forfait richiede l'importo del forfait.</value>
+  </data>
+  <data name="Derive_ClientRequired" xml:space="preserve">
+    <value>Il cliente del progetto nuovo è obbligatorio.</value>
+  </data>
+  <data name="Tag_NotFound" xml:space="preserve">
+    <value>Etichetta {0} inesistente.</value>
+  </data>
+  <data name="Tag_InUse" xml:space="preserve">
+    <value>L'etichetta è usata da delle voci: archiviala invece di cancellarla.</value>
+  </data>
+  <data name="Name_Required" xml:space="preserve">
+    <value>Il nome è obbligatorio.</value>
+  </data>
+  <data name="Color_Invalid" xml:space="preserve">
+    <value>Colore non valido: «{0}». Indica un colore nella forma #RRGGBB, oppure una stringa vuota per toglierlo.</value>
+  </data>
+  <data name="Machine_SessionNotFound" xml:space="preserve">
+    <value>Sessione «{0}» inesistente.</value>
+  </data>
+  <data name="Machine_NegativeThreshold" xml:space="preserve">
+    <value>La soglia in minuti non può essere negativa.</value>
+  </data>
+  <data name="Machine_TemporaryFolder" xml:space="preserve">
+    <value>Una cartella temporanea (cartella di appoggio di una sessione o area di prova di Claude Desktop) non si abbina a un progetto: se ci si lavora davvero, il lavoro va spostato in una cartella vera e si abbina quella.</value>
+  </data>
+  <data name="Machine_ProjectNotLinked" xml:space="preserve">
+    <value>Il progetto {0} non è abbinato alla cartella {1}.</value>
+  </data>
+  <data name="Machine_LinkNotFound" xml:space="preserve">
+    <value>Abbinamento {0} inesistente.</value>
+  </data>
+  <data name="Machine_SessionIdRequired" xml:space="preserve">
+    <value>Il codice della sessione è obbligatorio e non supera i {0} caratteri.</value>
+  </data>
+  <data name="Machine_BranchTooLong" xml:space="preserve">
+    <value>Il ramo git supera i {0} caratteri.</value>
+  </data>
+  <data name="Machine_VersionRequired" xml:space="preserve">
+    <value>La versione dello script è obbligatoria e non supera i {0} caratteri.</value>
+  </data>
+  <data name="Machine_IntervalTooShort" xml:space="preserve">
+    <value>Sessione «{0}»: l'intervallo {1} - {2} deve durare almeno un secondo.</value>
+  </data>
+  <data name="Machine_FolderRequired" xml:space="preserve">
+    <value>La cartella è obbligatoria e non supera i {0} caratteri.</value>
+  </data>
+  <data name="Overview_InvalidBillingClass" xml:space="preserve">
+    <value>Classe di fatturazione non valida: «{0}». Valori ammessi: HOURLY (a ore), FIXED (forfait), NOT_BILLABLE (non fatturabile).</value>
+  </data>
+  <data name="Status_Required" xml:space="preserve">
+    <value>La riga di stato è obbligatoria.</value>
+  </data>
+  <data name="Status_TooLong" xml:space="preserve">
+    <value>La riga di stato supera i {0} caratteri ({1}).</value>
+  </data>
+  <data name="Status_NextStepTooLong" xml:space="preserve">
+    <value>Il prossimo passo supera i {0} caratteri ({1}).</value>
+  </data>
+  <data name="Status_FolderOrProject" xml:space="preserve">
+    <value>Indica la cartella di lavoro (folder) oppure il progetto (projectId).</value>
+  </data>
+  <data name="Status_FolderNotLinked" xml:space="preserve">
+    <value>La cartella «{0}» non è abbinata a nessun progetto: nessuna riga di stato scritta. Abbinala con link_folder, oppure indica projectId.</value>
+  </data>
+  <data name="Status_ProjectNotInFolder" xml:space="preserve">
+    <value>Il progetto {0} non è fra quelli della cartella «{1}»: {2}.</value>
+  </data>
+  <data name="Status_OnlyClosed" xml:space="preserve">
+    <value>La cartella «{0}» ha solo progetti chiusi o archiviati ({1}): nessuna riga di stato scritta. Indica projectId.</value>
+  </data>
+  <data name="Status_ManyOpen" xml:space="preserve">
+    <value>La cartella «{0}» è abbinata a più progetti aperti: indica projectId fra questi: {1}.</value>
+  </data>
+  <data name="Diary_InvalidStatus" xml:space="preserve">
+    <value>Stato non valido: «{0}». Valori ammessi: TO_INVOICE (da fatturare), INVOICED (fatturata), NOT_BILLABLE (non fatturabile).</value>
+  </data>
+  <data name="Export_NothingToExport" xml:space="preserve">
+    <value>Nessuna voce da esportare.</value>
+  </data>
+  <data name="Clockify_HttpError" xml:space="preserve">
+    <value>Clockify ha risposto {0} su {1}: {2}</value>
+  </data>
+</root>

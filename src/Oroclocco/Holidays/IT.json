@@ -1,0 +1,25 @@
+{
+  "country": "IT",
+  "language": "it",
+  "name": { "it": "Italia", "en": "Italy" },
+  "sources": [
+    "Legge 27 maggio 1949, n. 260, con le modifiche successive: elenco delle feste nazionali in vigore dal 2001.",
+    "Legge 8 ottobre 2025, n. 151: 4 ottobre, San Francesco d'Assisi patrono d'Italia, festivo dal 2026.",
+    "Fonti consultate il 2026-12-10. Le feste del santo patrono di una città sono locali e restano fuori."
+  ],
+  "holidays": [
+    { "type": "fixed", "month": 1, "day": 1, "name": { "it": "Capodanno", "en": "New Year's Day" } },
+    { "type": "fixed", "month": 1, "day": 6, "name": { "it": "Epifania", "en": "Epiphany" } },
+    { "type": "easter", "offset": 0, "name": { "it": "Pasqua", "en": "Easter Sunday" } },
+    { "type": "easter", "offset": 1, "name": { "it": "Pasquetta", "en": "Easter Monday" } },
+    { "type": "fixed", "month": 4, "day": 25, "name": { "it": "Liberazione", "en": "Liberation Day" } },
+    { "type": "fixed", "month": 5, "day": 1, "name": { "it": "Festa del Lavoro", "en": "Labour Day" } },
+    { "type": "fixed", "month": 6, "day": 2, "name": { "it": "Festa della Repubblica", "en": "Republic Day" } },
+    { "type": "fixed", "month": 8, "day": 15, "name": { "it": "Ferragosto", "en": "Assumption Day" } },
+    { "type": "fixed", "month": 10, "day": 4, "fromYear": 2026, "name": { "it": "San Francesco", "en": "Saint Francis" } },
+    { "type": "fixed", "month": 11, "day": 1, "name": { "it": "Ognissanti", "en": "All Saints' Day" } },
+    { "type": "fixed", "month": 12, "day": 8, "name": { "it": "Immacolata", "en": "Immaculate Conception" } },
+    { "type": "fixed", "month": 12, "day": 25, "name": { "it": "Natale", "en": "Christmas Day" } },
+    { "type": "fixed", "month": 12, "day": 26, "name": { "it": "Santo Stefano", "en": "St Stephen's Day" } }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "noDescription": "No description",
+  "timerTitle": "Timer running for more than {hours} hours",
+  "timerBody": "{what}. If it was forgotten, stop it through the MCP.",
+  "dayTitle": "No hours recorded today",
+  "dayBody": "There is no entry for today on Oroclocco yet."
+}

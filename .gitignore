@@ -1,0 +1,20 @@
+# Uscite di compilazione e dipendenze: si rigenerano.
+node_modules/
+bin/
+obj/
+dist/
+pacchetti/
+dati/
+esportazioni/
+src/Oroclocco/wwwroot/
+.playwright-mcp/
+test-results/
+playwright-report/
+__pycache__/
+
+# Dati e segreti locali: il file SQLite e il token non vanno mai nel repository.
+*.db
+*.db-wal
+*.db-shm
+.env
+segreti/

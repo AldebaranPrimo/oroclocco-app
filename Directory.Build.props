@@ -1,0 +1,12 @@
+<Project>
+  <!-- Impostazioni comuni: i file di blocco (packages.lock.json) fissano anche le dipendenze indirette.
+       RestorePackagesPath tiene in pacchetti/ la copia conservata richiesta dal vincolo sulle dipendenze: una proprietà
+       e non nuget.config, perché la variabile d'ambiente NUGET_PACKAGES scavalcherebbe nuget.config. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)pacchetti</RestorePackagesPath>
+  </PropertyGroup>
+</Project>

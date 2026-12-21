@@ -1,0 +1,25 @@
+{
+  "label": "Menu",
+  "version": "Version {version}",
+  "versionDevelopment": "Development version",
+  "pagesGroup": "Pages",
+  "pages": {
+    "calendar": "Calendar",
+    "overview": "Projects",
+    "diary": "Diary",
+    "export": "Export",
+    "invoices": "Invoiced hours",
+    "machine": "Machine hours",
+    "folders": "Work folders",
+    "projects": "Project registry",
+    "clients": "Clients",
+    "settings": "Settings"
+  },
+  "alertsGroup": "Notifications",
+  "showAlerts": "Show notifications",
+  "alertsNeedHttps": "Notifications: an https address is required",
+  "alertsOnTitle": "Notifications enabled on this device",
+  "alertsOnDetail": "Timer running for more than {hours} hours; on working days, from {time}, no entry recorded today. At most one notification per case.",
+  "alertsDeniedTitle": "The browser does not allow notifications",
+  "alertsDeniedDetail": "They can be re-enabled from the site settings, using the padlock next to the address."
+}

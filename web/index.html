@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- La lingua del documento (attributo lang) la imposta src/i18n.ts all'avvio, da quella salvata nel servizio. -->
+<html class="oro-scuro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Oroclocco</title>
+    <link rel="icon" type="image/svg+xml" href="../docs/logo/oroclocco-app.svg" />
+    <!-- Icone grandi e manifest: senza, «Installa pagina come app» di Chrome disegna un'icona con l'iniziale.
+         Il manifest lo scrive il servizio, nella lingua scelta; PNG e favicon.ico si rigenerano con
+         scripts/genera-icone-app.mjs. -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/icone/oroclocco-192.png" />
+    <link rel="apple-touch-icon" href="/icone/oroclocco-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#161a24" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

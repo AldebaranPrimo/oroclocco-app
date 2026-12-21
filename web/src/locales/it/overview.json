@@ -1,0 +1,98 @@
+{
+  "phases": {
+    "IDEA": "Idea",
+    "ANALYSIS": "Analisi",
+    "QUOTE": "Preventivo",
+    "DESIGN": "Progettazione",
+    "DEVELOPMENT": "In sviluppo",
+    "BETA": "In beta",
+    "RELEASED": "Rilasciato",
+    "EVOLUTION": "Ripreso per un’evoluzione",
+    "WAITING_CLIENT": "In attesa del cliente",
+    "PAUSED": "In pausa",
+    "CLOSED": "Chiuso",
+    "NONE": "Fase da assegnare"
+  },
+  "billingFilter": {
+    "ALL": "Tutti",
+    "HOURLY": "A ore",
+    "FIXED": "A forfait",
+    "NOT_BILLABLE": "Non fatturabili"
+  },
+  "billingClass": {
+    "HOURLY": "A ore",
+    "FIXED": "A forfait",
+    "NOT_BILLABLE": "Non fatturabile"
+  },
+  "age": {
+    "never": "mai",
+    "today": "oggi",
+    "yesterday": "ieri",
+    "days": "{n} giorni fa",
+    "months": "un mese fa | {n} mesi fa",
+    "years": "un anno fa | {n} anni fa"
+  },
+  "source": {
+    "machine": "ore macchina",
+    "human": "ore uomo"
+  },
+  "activitySource": {
+    "machine": "ore macchina",
+    "entries": "voci registrate"
+  },
+  "neverWorked": "Mai lavorato",
+  "lastActivity": "Ultima attività il {date}, da {source}",
+  "views": {
+    "weeks": "Settimane",
+    "weeksTitle": "Mappa delle ultime 8 settimane",
+    "list": "Elenco",
+    "listTitle": "Progetti per ultima attività",
+    "phases": "Fasi",
+    "phasesTitle": "Colonne per fase di avanzamento"
+  },
+  "projectCount": "1 progetto | {n} progetti",
+  "staleCount": "{n} fermi",
+  "staleTitle": "Con la fase aperta e nessuna attività da oltre {days} giorni",
+  "summaryHours": "in 8 settimane: ore macchina {machine}, ore uomo {human}",
+  "filtersLabel": "Vista, filtro e legenda",
+  "viewLabel": "Vista",
+  "billingLabel": "Fatturazione",
+  "legendHoursTitle": "Ore nella settimana: fino a mezz'ora, 2, 5, 10, oltre 10; il numero compare da un'ora in su. Ore macchina se il progetto ne ha nelle 8 settimane, altrimenti ore uomo: la fonte è sotto il totale",
+  "legendHours": "ore",
+  "legendAgeTitle": "Intensità della riga secondo l'ultima attività: piena fino a 3 giorni, poi 7, 14, 30 e oltre",
+  "legendRecent": "recente",
+  "legendStale": "fermo",
+  "legendBarsTitle": "Ore macchina se il progetto ne ha nelle 8 settimane, altrimenti ore uomo: la fonte è accanto al totale",
+  "legendBars": "barrette: ore delle 8 settimane, scala comune",
+  "legendStaleDotTitle": "Fase aperta e nessuna attività da oltre {days} giorni",
+  "legendStaleDot": "fermo da oltre {days} giorni",
+  "details": "{title}, dettaglio",
+  "empty": "Nessun progetto con questo filtro.",
+  "list": {
+    "thisWeek": "Questa settimana",
+    "lastMonth": "Nell'ultimo mese",
+    "stale": "Fermi da oltre {days} giorni",
+    "never": "Mai lavorati",
+    "closed": "Chiusi"
+  },
+  "phaseBands": {
+    "path": "Percorso, dall’idea al rilascio",
+    "still": "Fermi",
+    "end": "Fuori dal percorso"
+  },
+  "weeks": {
+    "project": "Progetto",
+    "current": "in corso",
+    "total": "Totale",
+    "lastTime": "Ultima volta",
+    "weekTitle": "Settimana dal {day}",
+    "currentWeekTitle": "Settimana dal {day}, in corso",
+    "cellTitle": "{week}: {hours} {source}",
+    "sharedTitle": "Stesse ore macchina di {names}: la cartella è condivisa",
+    "shared": "ore condivise",
+    "dormant": "Nessuna ora nelle ultime 8 settimane · {n}",
+    "dormantHint": "Dal più recente al più vecchio: sono quelli che si rischia di dimenticare.",
+    "machineTotals": "Ore macchina della settimana",
+    "humanTotals": "Ore uomo della settimana"
+  }
+}

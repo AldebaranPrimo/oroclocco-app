@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-label="oroclocco">
+  <!-- Logo di Oroclocco per fondi scuri: stesso disegno, con il tratto delle lettere color crema. -->
+  <g fill="#e8ab25" stroke="#fff4d6" stroke-width="16">
+    <circle cx="44" cy="118" r="32"/><circle cx="200" cy="118" r="32"/><circle cx="414" cy="118" r="32"/>
+  </g>
+  <g fill="none" stroke="#2a1b0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 118 V98 M44 118 H26"/><path d="M200 118 V98 M200 118 L214 128"/><path d="M414 118 L400 106 M414 118 L430 108"/>
+  </g>
+  <g fill="none" stroke="#fff4d6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M106 150 V90 M106 116 Q110 90 140 90"/>
+    <path d="M317 96 A32 32 0 1 0 317 140"/>
+    <path d="M352 36 V150"/>
+    <path d="M531 96 A32 32 0 1 0 531 140"/>
+    <path d="M619 96 A32 32 0 1 0 619 140"/>
+  </g>
+  <g transform="rotate(10 700 118)">
+    <circle cx="700" cy="112" r="32" fill="#e8ab25" stroke="#fff4d6" stroke-width="16"/>
+    <path d="M700 112 V92 M700 112 L716 122" fill="none" stroke="#2a1b0a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M686 150 L674 166 L656 168 M716 150 L728 168 L748 166" fill="none" stroke="#fff4d6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M640 96 H656 M636 122 H652" stroke="#fff4d6" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+</svg>

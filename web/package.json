@@ -1,0 +1,26 @@
+{
+  "name": "oroclocco-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5200 --strictPort",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@fullcalendar/vue3": "7.1.4",
+    "@openvue/themes": "1.1.1",
+    "openvue": "1.1.1",
+    "temporal-polyfill": "1.0.8",
+    "vue": "3.5.45",
+    "vue-i18n": "11.5.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@vitejs/plugin-vue": "6.0.10",
+    "typescript": "7.0.2",
+    "vite": "8.3.7"
+  }
+}

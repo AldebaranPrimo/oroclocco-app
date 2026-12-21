@@ -1,0 +1,20 @@
+{
+  "title": "Impostazioni",
+  "languageTitle": "Lingua e Paese",
+  "languageHint": "La lingua vale per le pagine, i messaggi del servizio, l'MCP e i file per il cliente; il Paese decide le festività mostrate nel calendario.",
+  "language": "Lingua",
+  "country": "Paese delle festività",
+  "noCountry": "Nessuno (senza festività)",
+  "languageSaved": "Impostazione salvata",
+  "scheduleTitle": "Orario di lavoro",
+  "scheduleHint": "Il calendario scurisce le ore fuori orario, la pausa e i giorni non lavorativi; la vista «Solo ore lavorative» mostra questa fascia.",
+  "start": "Inizio",
+  "end": "Fine",
+  "break": "Pausa",
+  "breakFrom": "Dalle",
+  "breakTo": "Alle",
+  "workingDays": "Giorni lavorativi",
+  "unsaved": "Modifiche non salvate",
+  "scheduleSaved": "Orario di lavoro salvato",
+  "scheduleSavedDetail": "Il calendario lo usa già."
+}

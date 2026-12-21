@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Texts of the hours-log rules in English, the fallback language: entries and timer, clients, projects, tasks and tags,
+  machine hours, project overview and diary, colors, dates and times, the API's own errors and the Clockify import.
+  Read through IStringLocalizer<DomainTexts> (src/Oroclocco/Localization/DomainTexts.cs).
+  To add a language, copy this file as DomainTexts.<code>.resx and translate every value; keys and {0}, {1} stay the same.
+  Codes in capitals (HOURLY, TO_INVOICE, IDEA...) are values the service accepts: they are never translated.
+  A text with a number has one key per grammatical form (…One, …Many).
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Time_InvalidInstant" xml:space="preserve">
+    <value>Invalid time: «{0}». Expected format: 2026-11-09T09:30 or 2026-11-09T09:30:00+01:00.</value>
+  </data>
+  <data name="Time_Skipped" xml:space="preserve">
+    <value>The time {0} does not exist: it falls in the gap of the clock change.</value>
+  </data>
+  <data name="Time_Ambiguous" xml:space="preserve">
+    <value>The time {0} occurs twice because of the clock change: give the offset, for example +01:00.</value>
+  </data>
+  <data name="Date_Invalid" xml:space="preserve">
+    <value>Invalid date: «{0}». Expected format: 2026-11-09.</value>
+  </data>
+  <data name="Dates_EndBeforeStart" xml:space="preserve">
+    <value>The end date cannot precede the start date.</value>
+  </data>
+  <data name="Entries_LimitRange" xml:space="preserve">
+    <value>The limit must be between 1 and {0}.</value>
+  </data>
+  <data name="Entries_NegativeOffset" xml:space="preserve">
+    <value>The offset cannot be negative.</value>
+  </data>
+  <data name="Timer_NoneRunning" xml:space="preserve">
+    <value>No timer is running.</value>
+  </data>
+  <data name="Entry_NotFound" xml:space="preserve">
+    <value>Entry {0} does not exist.</value>
+  </data>
+  <data name="Entry_Invoiced" xml:space="preserve">
+    <value>Entry {0} was invoiced on {1}: it cannot be changed or deleted. Remove the invoiced mark first with clear_invoiced.</value>
+  </data>
+  <data name="Entry_EndBeforeStart" xml:space="preserve">
+    <value>The end of the entry cannot precede its start.</value>
+  </data>
+  <data name="Entry_DescriptionTooLong" xml:space="preserve">
+    <value>The description is longer than {0} characters.</value>
+  </data>
+  <data name="Entry_InternalNoteTooLong" xml:space="preserve">
+    <value>The internal note is longer than {0} characters.</value>
+  </data>
+  <data name="Entry_StartRequired" xml:space="preserve">
+    <value>The start is required.</value>
+  </data>
+  <data name="Entry_EndRequired" xml:space="preserve">
+    <value>The end is required.</value>
+  </data>
+  <data name="Tags_NotFound" xml:space="preserve">
+    <value>These tags do not exist: {0}.</value>
+  </data>
+  <data name="Task_NotFound" xml:space="preserve">
+    <value>Task {0} does not exist.</value>
+  </data>
+  <data name="Task_OtherProject" xml:space="preserve">
+    <value>Task {0} belongs to project {1}, not to the project of the entry.</value>
+  </data>
+  <data name="Task_HasEntries" xml:space="preserve">
+    <value>The task has entries: archive it instead of deleting it.</value>
+  </data>
+  <data name="Client_NotFound" xml:space="preserve">
+    <value>Client {0} does not exist.</value>
+  </data>
+  <data name="Client_HasProjects" xml:space="preserve">
+    <value>The client has projects: archive it instead of deleting it.</value>
+  </data>
+  <data name="Project_NotFound" xml:space="preserve">
+    <value>Project {0} does not exist.</value>
+  </data>
+  <data name="Projects_NotFound" xml:space="preserve">
+    <value>Projects {0} do not exist.</value>
+  </data>
+  <data name="Project_Required" xml:space="preserve">
+    <value>The project is required.</value>
+  </data>
+  <data name="Projects_Required" xml:space="preserve">
+    <value>Give at least one project.</value>
+  </data>
+  <data name="Project_HasEntries" xml:space="preserve">
+    <value>The project has entries: archive it instead of deleting it.</value>
+  </data>
+  <data name="Project_HasTasks" xml:space="preserve">
+    <value>The project has tasks: delete them first, or archive the project.</value>
+  </data>
+  <data name="Project_CodeExists" xml:space="preserve">
+    <value>A project with the code «{0}» already exists: give another one.</value>
+  </data>
+  <data name="Project_ClientChangeOne" xml:space="preserve">
+    <value>The project has {0} invoiced entry: it cannot change client. Derive a new project under the chosen client.</value>
+  </data>
+  <data name="Project_ClientChangeMany" xml:space="preserve">
+    <value>The project has {0} invoiced entries: it cannot change client. Derive a new project under the chosen client.</value>
+  </data>
+  <data name="Project_InvalidPhase" xml:space="preserve">
+    <value>Invalid phase: «{0}». Allowed values: IDEA (Idea), ANALYSIS (Analysis), QUOTE (Quote), DESIGN (Design), DEVELOPMENT (In development), BETA (In beta), RELEASED (Released), EVOLUTION (Resumed for an evolution), WAITING_CLIENT (Waiting for the client), PAUSED (Paused), CLOSED (Closed).</value>
+  </data>
+  <data name="Project_InvalidBillingType" xml:space="preserve">
+    <value>Invalid billing type: «{0}». Allowed values: HOURLY (hourly), FIXED (fixed fee).</value>
+  </data>
+  <data name="Project_InvalidFixedUnit" xml:space="preserve">
+    <value>Invalid fixed-fee unit: «{0}». Allowed values: DAYS (days), HOURS (hours).</value>
+  </data>
+  <data name="Project_FixedAmountNotPositive" xml:space="preserve">
+    <value>The fixed-fee amount must be greater than zero.</value>
+  </data>
+  <data name="Project_FixedQuantityNotPositive" xml:space="preserve">
+    <value>The fixed-fee quantity, if given, must be greater than zero.</value>
+  </data>
+  <data name="Project_FixedNeedsAmount" xml:space="preserve">
+    <value>A fixed-fee project needs the fixed-fee amount.</value>
+  </data>
+  <data name="Derive_ClientRequired" xml:space="preserve">
+    <value>The client of the new project is required.</value>
+  </data>
+  <data name="Tag_NotFound" xml:space="preserve">
+    <value>Tag {0} does not exist.</value>
+  </data>
+  <data name="Tag_InUse" xml:space="preserve">
+    <value>The tag is used by entries: archive it instead of deleting it.</value>
+  </data>
+  <data name="Name_Required" xml:space="preserve">
+    <value>The name is required.</value>
+  </data>
+  <data name="Color_Invalid" xml:space="preserve">
+    <value>Invalid color: «{0}». Give a color as #RRGGBB, or an empty string to remove it.</value>
+  </data>
+  <data name="Machine_SessionNotFound" xml:space="preserve">
+    <value>Session «{0}» does not exist.</value>
+  </data>
+  <data name="Machine_NegativeThreshold" xml:space="preserve">
+    <value>The threshold in minutes cannot be negative.</value>
+  </data>
+  <data name="Machine_TemporaryFolder" xml:space="preserve">
+    <value>A temporary folder (the scratch folder of a session or a Claude Desktop trial area) is never linked to a project: if real work is done there, move it to a real folder and link that one.</value>
+  </data>
+  <data name="Machine_ProjectNotLinked" xml:space="preserve">
+    <value>Project {0} is not linked to folder {1}.</value>
+  </data>
+  <data name="Machine_LinkNotFound" xml:space="preserve">
+    <value>Folder link {0} does not exist.</value>
+  </data>
+  <data name="Machine_SessionIdRequired" xml:space="preserve">
+    <value>The session code is required and cannot be longer than {0} characters.</value>
+  </data>
+  <data name="Machine_BranchTooLong" xml:space="preserve">
+    <value>The git branch is longer than {0} characters.</value>
+  </data>
+  <data name="Machine_VersionRequired" xml:space="preserve">
+    <value>The script version is required and cannot be longer than {0} characters.</value>
+  </data>
+  <data name="Machine_IntervalTooShort" xml:space="preserve">
+    <value>Session «{0}»: the interval {1} - {2} must last at least one second.</value>
+  </data>
+  <data name="Machine_FolderRequired" xml:space="preserve">
+    <value>The folder is required and cannot be longer than {0} characters.</value>
+  </data>
+  <data name="Overview_InvalidBillingClass" xml:space="preserve">
+    <value>Invalid billing class: «{0}». Allowed values: HOURLY (hourly), FIXED (fixed fee), NOT_BILLABLE (not billable).</value>
+  </data>
+  <data name="Status_Required" xml:space="preserve">
+    <value>The status line is required.</value>
+  </data>
+  <data name="Status_TooLong" xml:space="preserve">
+    <value>The status line is longer than {0} characters ({1}).</value>
+  </data>
+  <data name="Status_NextStepTooLong" xml:space="preserve">
+    <value>The next step is longer than {0} characters ({1}).</value>
+  </data>
+  <data name="Status_FolderOrProject" xml:space="preserve">
+    <value>Give the working folder (folder) or the project (projectId).</value>
+  </data>
+  <data name="Status_FolderNotLinked" xml:space="preserve">
+    <value>The folder «{0}» is not linked to any project: no status line written. Link it with link_folder, or give projectId.</value>
+  </data>
+  <data name="Status_ProjectNotInFolder" xml:space="preserve">
+    <value>Project {0} is not one of the projects of the folder «{1}»: {2}.</value>
+  </data>
+  <data name="Status_OnlyClosed" xml:space="preserve">
+    <value>The folder «{0}» has only closed or archived projects ({1}): no status line written. Give projectId.</value>
+  </data>
+  <data name="Status_ManyOpen" xml:space="preserve">
+    <value>The folder «{0}» is linked to several open projects: give projectId, one of these: {1}.</value>
+  </data>
+  <data name="Diary_InvalidStatus" xml:space="preserve">
+    <value>Invalid status: «{0}». Allowed values: TO_INVOICE (to be invoiced), INVOICED (invoiced), NOT_BILLABLE (not billable).</value>
+  </data>
+  <data name="Export_NothingToExport" xml:space="preserve">
+    <value>No entries to export.</value>
+  </data>
+  <data name="Clockify_HttpError" xml:space="preserve">
+    <value>Clockify answered {0} to {1}: {2}</value>
+  </data>
+</root>

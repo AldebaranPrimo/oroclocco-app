@@ -1,0 +1,98 @@
+{
+  "phases": {
+    "IDEA": "Idea",
+    "ANALYSIS": "Analysis",
+    "QUOTE": "Quote",
+    "DESIGN": "Design",
+    "DEVELOPMENT": "In development",
+    "BETA": "In beta",
+    "RELEASED": "Released",
+    "EVOLUTION": "Picked up for an update",
+    "WAITING_CLIENT": "Waiting for the client",
+    "PAUSED": "Paused",
+    "CLOSED": "Closed",
+    "NONE": "Phase not set"
+  },
+  "billingFilter": {
+    "ALL": "All",
+    "HOURLY": "Hourly",
+    "FIXED": "Fixed price",
+    "NOT_BILLABLE": "Not billable"
+  },
+  "billingClass": {
+    "HOURLY": "Hourly",
+    "FIXED": "Fixed price",
+    "NOT_BILLABLE": "Not billable"
+  },
+  "age": {
+    "never": "never",
+    "today": "today",
+    "yesterday": "yesterday",
+    "days": "{n} days ago",
+    "months": "a month ago | {n} months ago",
+    "years": "a year ago | {n} years ago"
+  },
+  "source": {
+    "machine": "machine hours",
+    "human": "human hours"
+  },
+  "activitySource": {
+    "machine": "machine hours",
+    "entries": "recorded entries"
+  },
+  "neverWorked": "Never worked on",
+  "lastActivity": "Last activity on {date}, from {source}",
+  "views": {
+    "weeks": "Weeks",
+    "weeksTitle": "Map of the last 8 weeks",
+    "list": "List",
+    "listTitle": "Projects by last activity",
+    "phases": "Phases",
+    "phasesTitle": "Columns by progress phase"
+  },
+  "projectCount": "1 project | {n} projects",
+  "staleCount": "{n} stalled",
+  "staleTitle": "Phase still open and no activity for more than {days} days",
+  "summaryHours": "in 8 weeks: machine hours {machine}, human hours {human}",
+  "filtersLabel": "View, filter and legend",
+  "viewLabel": "View",
+  "billingLabel": "Billing",
+  "legendHoursTitle": "Hours in the week: up to half an hour, 2, 5, 10, more than 10; the number appears from one hour up. Machine hours if the project has any in the 8 weeks, otherwise human hours: the source is under the total",
+  "legendHours": "hours",
+  "legendAgeTitle": "Row intensity by last activity: full up to 3 days, then 7, 14, 30 and beyond",
+  "legendRecent": "recent",
+  "legendStale": "stalled",
+  "legendBarsTitle": "Machine hours if the project has any in the 8 weeks, otherwise human hours: the source is next to the total",
+  "legendBars": "bars: hours of the 8 weeks, shared scale",
+  "legendStaleDotTitle": "Phase open and no activity for more than {days} days",
+  "legendStaleDot": "stalled for more than {days} days",
+  "details": "{title}, details",
+  "empty": "No projects match this filter.",
+  "list": {
+    "thisWeek": "This week",
+    "lastMonth": "In the last month",
+    "stale": "Stalled for more than {days} days",
+    "never": "Never worked on",
+    "closed": "Closed"
+  },
+  "phaseBands": {
+    "path": "Path, from idea to release",
+    "still": "On hold",
+    "end": "Outside the path"
+  },
+  "weeks": {
+    "project": "Project",
+    "current": "current",
+    "total": "Total",
+    "lastTime": "Last time",
+    "weekTitle": "Week of {day}",
+    "currentWeekTitle": "Week of {day}, in progress",
+    "cellTitle": "{week}: {hours} {source}",
+    "sharedTitle": "Same machine hours as {names}: the folder is shared",
+    "shared": "shared hours",
+    "dormant": "No hours in the last 8 weeks · {n}",
+    "dormantHint": "From the most recent to the oldest: these are the ones at risk of being forgotten.",
+    "machineTotals": "Machine hours of the week",
+    "humanTotals": "Human hours of the week"
+  }
+}
